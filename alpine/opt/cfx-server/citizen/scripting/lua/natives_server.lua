@@ -381,6 +381,7 @@ function Global.DeleteEntity(entity)
 end
 
 --- DELETE_FUNCTION_REFERENCE
+-- @param referenceIdentity :
 function Global.DeleteFunctionReference(referenceIdentity)
 	return _in(0x1e86f206, _ts(referenceIdentity))
 end
@@ -418,6 +419,7 @@ function Global.DoesColshapeExist(colShapeId)
 end
 
 --- DOES_ENTITY_EXIST
+-- @param entity :
 function Global.DoesEntityExist(entity)
 	return _in(0x3ac90869, entity, _r)
 end
@@ -453,16 +455,20 @@ function Global.DoesTrainStopAtStations(train)
 end
 
 --- DROP_PLAYER
+-- @param playerSrc :
+-- @param reason :
 function Global.DropPlayer(playerSrc, reason)
 	return _in(0xba0613e1, _ts(playerSrc), _ts(reason))
 end
 
 --- DUPLICATE_FUNCTION_REFERENCE
+-- @param referenceIdentity :
 function Global.DuplicateFunctionReference(referenceIdentity)
 	return _in(0xf4e2079d, _ts(referenceIdentity), _s)
 end
 
 --- ENABLE_ENHANCED_HOST_SUPPORT
+-- @param enabled :
 function Global.EnableEnhancedHostSupport(enabled)
 	return _in(0xf97b1c93, enabled)
 end
@@ -475,11 +481,13 @@ function Global.EndFindKvp(handle)
 end
 
 --- Internal function for ensuring an entity has a state bag.
+-- @param entity :
 function Global.EnsureEntityStateBag(entity)
 	return _in(0x3bb78f05, entity)
 end
 
 --- Depending on your use case you may need to use `add_acl resource.<your_resource_name> command.<command_name> allow` to use this native in your resource.
+-- @param commandString :
 function Global.ExecuteCommand(commandString)
 	return _in(0x561c060b, _ts(commandString))
 end
@@ -492,6 +500,7 @@ function Global.FindKvp(handle)
 end
 
 --- FLAG_SERVER_AS_PRIVATE
+-- @param private_ :
 function Global.FlagServerAsPrivate(private_)
 	return _in(0x13b6855d, private_)
 end
@@ -503,6 +512,7 @@ function Global.FlushResourceKvp()
 end
 
 --- An internal function for converting a stack trace object to a string.
+-- @param traceData :
 function Global.FormatStackTrace(traceData)
 	local traceData_bytes, traceData_len = _obj(traceData)
 	return _in(0xd70c3bca, traceData_bytes, traceData_len, _s)
@@ -674,26 +684,11 @@ function Global.GetCurrentResourceName()
 	return _in(0xe5e9ebbb, _s)
 end
 
---- ### Supported types
--- -   [1] &#x3A; Peds (including animals) and players.
--- -   [2] &#x3A; Vehicles.
--- -   [3] &#x3A; Objects (props), doors, and projectiles.
--- ### Coordinates need to be send unpacked (x,y,z)
--- ```lua
--- -- Define the allowed model hashes
--- local allowedModelHashes = { GetHashKey("p_crate03x"), GetHashKey("p_crate22x") }
--- -- Get the player's current coordinates
--- local playerCoords = GetEntityCoords(PlayerPedId())
--- -- Retrieve all entities of type Object (type 3) within a radius of 10.0 units
--- -- that match the allowed model hashes
--- -- and sort output entities by distance
--- local entities = GetEntitiesInRadius(playerCoords.x, playerCoords.y, playerCoords.z, 10.0, 3, true, allowedModelHashes)
--- -- Iterate through the list of entities and print their ids
--- for i = 1, #entities do
--- local entity = entities[i]
--- print(entity)
--- end
--- ```
+--- **Supported types:**
+-- -   `1`: Peds (including animals) and players.
+-- -   `2`: Vehicles.
+-- -   `3`: Objects (props), doors, and projectiles.
+-- Coordinates need to be send unpacked (x,y,z)
 -- @param x The X coordinate.
 -- @param y The Y coordinate.
 -- @param z The Z coordinate.
@@ -737,6 +732,7 @@ function Global.GetEntityFromStateBagName(bagName)
 end
 
 --- GET_ENTITY_HEADING
+-- @param entity :
 function Global.GetEntityHeading(entity)
 	return _in(0x972cc383, entity, _rf)
 end
@@ -751,11 +747,13 @@ function Global.GetEntityHealth(entity)
 end
 
 --- Currently it only works with peds.
+-- @param entity :
 function Global.GetEntityMaxHealth(entity)
 	return _in(0xc7ae6aa1, entity, _ri)
 end
 
 --- GET_ENTITY_MODEL
+-- @param entity :
 function Global.GetEntityModel(entity)
 	return _in(0xdafcb3ec, entity, _ri)
 end
@@ -772,17 +770,17 @@ end
 -- @return Returns the population type ID, defined by the below enumeration:```cpp
 -- 		enum ePopulationType
 -- 		{
--- 			POPTYPE_UNKNOWN = 0,
--- 			POPTYPE_RANDOM_PERMANENT,
--- 			POPTYPE_RANDOM_PARKED,
--- 			POPTYPE_RANDOM_PATROL,
--- 			POPTYPE_RANDOM_SCENARIO,
--- 			POPTYPE_RANDOM_AMBIENT,
--- 			POPTYPE_PERMANENT,
--- 			POPTYPE_MISSION,
--- 			POPTYPE_REPLAY,
--- 			POPTYPE_CACHE,
--- 			POPTYPE_TOOL
+-- 		    POPTYPE_UNKNOWN = 0,
+-- 		    POPTYPE_RANDOM_PERMANENT,
+-- 		    POPTYPE_RANDOM_PARKED,
+-- 		    POPTYPE_RANDOM_PATROL,
+-- 		    POPTYPE_RANDOM_SCENARIO,
+-- 		    POPTYPE_RANDOM_AMBIENT,
+-- 		    POPTYPE_PERMANENT,
+-- 		    POPTYPE_MISSION,
+-- 		    POPTYPE_REPLAY,
+-- 		    POPTYPE_CACHE,
+-- 		    POPTYPE_TOOL
 -- 		};
 -- 		```
 function Global.GetEntityPopulationType(entity)
@@ -797,11 +795,13 @@ function Global.GetEntityRemoteSyncedScenesAllowed(entity)
 end
 
 --- GET_ENTITY_ROTATION
+-- @param entity :
 function Global.GetEntityRotation(entity)
 	return _in(0x8ff45b04, entity, _rv)
 end
 
 --- GET_ENTITY_ROTATION_VELOCITY
+-- @param entity :
 function Global.GetEntityRotationVelocity(entity)
 	return _in(0x9bf8a73f, entity, _rv)
 end
@@ -815,6 +815,7 @@ function Global.GetEntityRoutingBucket(entity)
 end
 
 --- GET_ENTITY_SCRIPT
+-- @param entity :
 function Global.GetEntityScript(entity)
 	return _in(0xb7f70784, entity, _s)
 end
@@ -858,6 +859,7 @@ function Global.GetEntityType(entity)
 end
 
 --- GET_ENTITY_VELOCITY
+-- @param entity :
 function Global.GetEntityVelocity(entity)
 	return _in(0xc14c9b6b, entity, _rv)
 end
@@ -933,6 +935,7 @@ function Global.GetGameTimer()
 end
 
 --- This native converts the passed string to a hash.
+-- @param model :
 function Global.GetHashKey(model)
 	return _in(0x98eff6f1, _ts(model), _ri)
 end
@@ -1058,16 +1061,19 @@ function Global.GetIsHeliEngineRunning(heli)
 end
 
 --- GET_IS_VEHICLE_ENGINE_RUNNING
+-- @param vehicle :
 function Global.GetIsVehicleEngineRunning(vehicle)
 	return _in(0x7dc6d022, vehicle, _r)
 end
 
 --- GET_IS_VEHICLE_PRIMARY_COLOUR_CUSTOM
+-- @param vehicle :
 function Global.GetIsVehiclePrimaryColourCustom(vehicle)
 	return _in(0xd7ec8760, vehicle, _r)
 end
 
 --- GET_IS_VEHICLE_SECONDARY_COLOUR_CUSTOM
+-- @param vehicle :
 function Global.GetIsVehicleSecondaryColourCustom(vehicle)
 	return _in(0x288ad228, vehicle, _r)
 end
@@ -1095,7 +1101,7 @@ function Global.GetMount(ped)
 end
 
 --- Gets the specific entity type (as an integer), which can be one of the following defined down below:
--- #### FiveM:
+-- **FiveM**
 -- ```cpp
 -- enum eNetObjEntityType
 -- {
@@ -1115,7 +1121,7 @@ end
 -- Train = 13
 -- };
 -- ```
--- #### RedM:
+-- **RedM**
 -- ```cpp
 -- enum eNetObjEntityType
 -- {
@@ -1158,6 +1164,7 @@ function Global.GetNetTypeFromEntity(entity)
 end
 
 --- GET_NUM_PLAYER_IDENTIFIERS
+-- @param playerSrc :
 function Global.GetNumPlayerIdentifiers(playerSrc)
 	return _in(0xff7f66ab, _ts(playerSrc), _ri)
 end
@@ -1168,6 +1175,7 @@ function Global.GetNumPlayerIndices()
 end
 
 --- GET_NUM_PLAYER_TOKENS
+-- @param playerSrc :
 function Global.GetNumPlayerTokens(playerSrc)
 	return _in(0x619e4a3d, _ts(playerSrc), _ri)
 end
@@ -1186,16 +1194,19 @@ function Global.GetNumResources()
 end
 
 --- GET_PASSWORD_HASH
+-- @param password :
 function Global.GetPasswordHash(password)
 	return _in(0x23473ea4, _ts(password), _s)
 end
 
 --- GET_PED_ARMOUR
+-- @param ped :
 function Global.GetPedArmour(ped)
 	return _in(0x2ce311a7, ped, _ri)
 end
 
 --- GET_PED_CAUSE_OF_DEATH
+-- @param ped :
 function Global.GetPedCauseOfDeath(ped)
 	return _in(0x63458c27, ped, _ri)
 end
@@ -1216,6 +1227,7 @@ function Global.GetPedInVehicleSeat(vehicle, seatIndex)
 end
 
 --- GET_PED_MAX_HEALTH
+-- @param ped :
 function Global.GetPedMaxHealth(ped)
 	return _in(0xa45b6c8d, ped, _ri)
 end
@@ -1281,6 +1293,7 @@ function Global.GetPlayerCameraRotation(playerSrc)
 end
 
 --- GET_PLAYER_ENDPOINT
+-- @param playerSrc :
 function Global.GetPlayerEndpoint(playerSrc)
 	return _in(0xfee404f9, _ts(playerSrc), _s)
 end
@@ -1300,6 +1313,7 @@ function Global.GetPlayerFocusPos(playerSrc)
 end
 
 --- GET_PLAYER_FROM_INDEX
+-- @param index :
 function Global.GetPlayerFromIndex(index)
 	return _in(0xc8a9ce08, index, _s)
 end
@@ -1312,12 +1326,15 @@ function Global.GetPlayerFromStateBagName(bagName)
 end
 
 --- GET_PLAYER_GUID
+-- @param playerSrc :
 function Global.GetPlayerGuid(playerSrc)
 	return _in(0xe52d9680, _ts(playerSrc), _s)
 end
 
 --- To get the number of identifiers, use [GET_NUM_PLAYER_IDENTIFIERS](#_0xFF7F66AB)
 -- To get a specific type of identifier, use [GET_PLAYER_IDENTIFIER_BY_TYPE](#_0xA61C8FC6)
+-- @param playerSrc :
+-- @param identiferIndex :
 -- @return Returns the identifier at the specific index, if out of bounds returns `null`
 function Global.GetPlayerIdentifier(playerSrc, identiferIndex)
 	return _in(0x7302dbcf, _ts(playerSrc), identiferIndex, _s)
@@ -1340,6 +1357,7 @@ function Global.GetPlayerInvincible(playerSrc)
 end
 
 --- GET_PLAYER_LAST_MSG
+-- @param playerSrc :
 function Global.GetPlayerLastMsg(playerSrc)
 	return _in(0x427e8e6a, _ts(playerSrc), _ri)
 end
@@ -1364,6 +1382,7 @@ function Global.GetPlayerMeleeWeaponDamageModifier(playerId)
 end
 
 --- GET_PLAYER_NAME
+-- @param playerSrc :
 function Global.GetPlayerName(playerSrc)
 	return _in(0x406b4b20, _ts(playerSrc), _s)
 end
@@ -1409,6 +1428,7 @@ function Global.GetPlayerPeerStatistics(playerSrc, peerStatistic)
 end
 
 --- See [GET_PLAYER_PEER_STATISTICS](#_0x9A928294) if you want more detailed information, like packet loss, and packet/rtt variance
+-- @param playerSrc :
 -- @return Returns the mean amount of time a packet takes to get to the client
 function Global.GetPlayerPing(playerSrc)
 	return _in(0xff1290d4, _ts(playerSrc), _ri)
@@ -1564,7 +1584,7 @@ end
 -- See also: [Resource manifest](https://docs.fivem.net/docs/scripting-reference/resource-manifest/)
 -- @param resourceName The resource name.
 -- @param metadataKey The key in the resource manifest.
--- @param index The value index, in a range from [0..GET_NUM_RESOURCE_METDATA-1].
+-- @param index The value index, in a range from `[0..GET_NUM_RESOURCE_METDATA-1]`.
 function Global.GetResourceMetadata(resourceName, metadataKey, index)
 	return _in(0x964bab1d, _ts(resourceName), _ts(metadataKey), index, _s)
 end
@@ -1606,6 +1626,8 @@ function Global.GetStateBagKeys(bagName)
 end
 
 --- Returns the value of a state bag key.
+-- @param bagName :
+-- @param key :
 -- @return Value.
 function Global.GetStateBagValue(bagName, key)
 	return _in(0x637f4c75, _ts(bagName), _ts(key), _ro)
@@ -1692,11 +1714,13 @@ function Global.GetTrainTrackIndex(train)
 end
 
 --- GET_VEHICLE_BODY_HEALTH
+-- @param vehicle :
 function Global.GetVehicleBodyHealth(vehicle)
 	return _in(0x2b2fcc28, vehicle, _rf)
 end
 
 --- GET_VEHICLE_COLOURS
+-- @param vehicle :
 -- @param colorPrimary :
 -- @param colorSecondary :
 function Global.GetVehicleColours(vehicle)
@@ -1704,6 +1728,7 @@ function Global.GetVehicleColours(vehicle)
 end
 
 --- GET_VEHICLE_CUSTOM_PRIMARY_COLOUR
+-- @param vehicle :
 -- @param r :
 -- @param g :
 -- @param b :
@@ -1712,6 +1737,7 @@ function Global.GetVehicleCustomPrimaryColour(vehicle)
 end
 
 --- GET_VEHICLE_CUSTOM_SECONDARY_COLOUR
+-- @param vehicle :
 -- @param r :
 -- @param g :
 -- @param b :
@@ -1720,12 +1746,14 @@ function Global.GetVehicleCustomSecondaryColour(vehicle)
 end
 
 --- GET_VEHICLE_DASHBOARD_COLOUR
+-- @param vehicle :
 -- @param color :
 function Global.GetVehicleDashboardColour(vehicle, color)
 	return _in(0xa0dbd08d, vehicle, _ii(color) --[[ may be optional ]])
 end
 
 --- GET_VEHICLE_DIRT_LEVEL
+-- @param vehicle :
 function Global.GetVehicleDirtLevel(vehicle)
 	return _in(0xfd15c065, vehicle, _rf)
 end
@@ -1759,16 +1787,19 @@ function Global.GetVehicleDoorStatus(vehicle, doorIndex)
 end
 
 --- Currently it only works when set to "all players".
+-- @param vehicle :
 function Global.GetVehicleDoorsLockedForPlayer(vehicle)
 	return _in(0x1dc50247, vehicle, _ri)
 end
 
 --- GET_VEHICLE_ENGINE_HEALTH
+-- @param vehicle :
 function Global.GetVehicleEngineHealth(vehicle)
 	return _in(0x8880038a, vehicle, _rf)
 end
 
 --- GET_VEHICLE_EXTRA_COLOURS
+-- @param vehicle :
 -- @param pearlescentColor :
 -- @param wheelColor :
 function Global.GetVehicleExtraColours(vehicle)
@@ -1783,11 +1814,13 @@ function Global.GetVehicleFlightNozzlePosition(vehicle)
 end
 
 --- GET_VEHICLE_HANDBRAKE
+-- @param vehicle :
 function Global.GetVehicleHandbrake(vehicle)
 	return _in(0x483b013c, vehicle, _r)
 end
 
 --- GET_VEHICLE_HEADLIGHTS_COLOUR
+-- @param vehicle :
 function Global.GetVehicleHeadlightsColour(vehicle)
 	return _in(0xd7147656, vehicle, _ri)
 end
@@ -1816,12 +1849,14 @@ function Global.GetVehicleHornType(vehicle)
 end
 
 --- GET_VEHICLE_INTERIOR_COLOUR
+-- @param vehicle :
 -- @param color :
 function Global.GetVehicleInteriorColour(vehicle, color)
 	return _in(0xccff3b6e, vehicle, _ii(color) --[[ may be optional ]])
 end
 
 --- GET_VEHICLE_LIGHTS_STATE
+-- @param vehicle :
 -- @param lightsOn :
 -- @param highbeamsOn :
 function Global.GetVehicleLightsState(vehicle)
@@ -1829,6 +1864,7 @@ function Global.GetVehicleLightsState(vehicle)
 end
 
 --- GET_VEHICLE_LIVERY
+-- @param vehicle :
 function Global.GetVehicleLivery(vehicle)
 	return _in(0xec82a51d, vehicle, _ri)
 end
@@ -1868,11 +1904,13 @@ function Global.GetVehicleNeonEnabled(vehicle, neonIndex)
 end
 
 --- GET_VEHICLE_NUMBER_PLATE_TEXT
+-- @param vehicle :
 function Global.GetVehicleNumberPlateText(vehicle)
 	return _in(0xe8522d58, vehicle, _s)
 end
 
 --- GET_VEHICLE_NUMBER_PLATE_TEXT_INDEX
+-- @param vehicle :
 function Global.GetVehicleNumberPlateTextIndex(vehicle)
 	return _in(0x499747b6, vehicle, _ri)
 end
@@ -1886,27 +1924,32 @@ function Global.GetVehiclePedIsIn(ped, lastVehicle)
 end
 
 --- GET_VEHICLE_PETROL_TANK_HEALTH
+-- @param vehicle :
 function Global.GetVehiclePetrolTankHealth(vehicle)
 	return _in(0xe41595ce, vehicle, _rf)
 end
 
 --- GET_VEHICLE_RADIO_STATION_INDEX
+-- @param vehicle :
 function Global.GetVehicleRadioStationIndex(vehicle)
 	return _in(0x57037960, vehicle, _ri)
 end
 
 --- GET_VEHICLE_ROOF_LIVERY
+-- @param vehicle :
 function Global.GetVehicleRoofLivery(vehicle)
 	return _in(0x872cf42, vehicle, _ri)
 end
 
 --- GET_VEHICLE_STEERING_ANGLE
+-- @param vehicle :
 function Global.GetVehicleSteeringAngle(vehicle)
 	return _in(0x1382fcea, vehicle, _rf)
 end
 
 --- GET_VEHICLE_TOTAL_REPAIRS
--- @return Returns the total amount of repairs. Each repair will increase the count to make it possible to detect client repairs. 
+-- @param vehicle :
+-- @return Returns the total amount of repairs. Each repair will increase the count to make it possible to detect client repairs.
 -- 		The value has a range from 0 to 15. Next value after 15 is 0.
 function Global.GetVehicleTotalRepairs(vehicle)
 	return _in(0x9963d5f9, vehicle, _ri)
@@ -1930,6 +1973,7 @@ function Global.GetVehicleType(vehicle)
 end
 
 --- GET_VEHICLE_TYRE_SMOKE_COLOR
+-- @param vehicle :
 -- @param r :
 -- @param g :
 -- @param b :
@@ -1938,11 +1982,13 @@ function Global.GetVehicleTyreSmokeColor(vehicle)
 end
 
 --- GET_VEHICLE_WHEEL_TYPE
+-- @param vehicle :
 function Global.GetVehicleWheelType(vehicle)
 	return _in(0xda58d7ae, vehicle, _ri)
 end
 
 --- GET_VEHICLE_WINDOW_TINT
+-- @param vehicle :
 function Global.GetVehicleWindowTint(vehicle)
 	return _in(0x13d53892, vehicle, _ri)
 end
@@ -1958,6 +2004,7 @@ function Global.GiveWeaponToPed(ped, weaponHash, ammoCount, isHidden, bForceInHa
 end
 
 --- HAS_ENTITY_BEEN_MARKED_AS_NO_LONGER_NEEDED
+-- @param vehicle :
 function Global.HasEntityBeenMarkedAsNoLongerNeeded(vehicle)
 	return _in(0x9c9a3be0, vehicle, _r)
 end
@@ -1970,11 +2017,13 @@ function Global.HasVehicleBeenDamagedByBullets(vehicle)
 end
 
 --- HAS_VEHICLE_BEEN_OWNED_BY_PLAYER
+-- @param vehicle :
 function Global.HasVehicleBeenOwnedByPlayer(vehicle)
 	return _in(0xe4e83a5b, vehicle, _r)
 end
 
 --- IS_ACE_ALLOWED
+-- @param object :
 function Global.IsAceAllowed(object)
 	return _in(0x7ebb9929, _ts(object), _r)
 end
@@ -2057,6 +2106,7 @@ function Global.IsEntityPositionFrozen(entity)
 end
 
 --- This native checks if the given entity is visible.
+-- @param entity :
 -- @return Returns `true` if the entity is visible, `false` otherwise.
 function Global.IsEntityVisible(entity)
 	return _in(0x120b4ed5, entity, _r)
@@ -2084,6 +2134,7 @@ function Global.IsHeliTailBoomBroken(heli)
 end
 
 --- This native checks if the given ped is a player.
+-- @param ped :
 -- @return Returns `true` if the ped is a player, `false` otherwise.
 function Global.IsPedAPlayer(ped)
 	return _in(0x404794ca, ped, _r)
@@ -2140,6 +2191,8 @@ function Global.IsPedUsingActionMode(ped)
 end
 
 --- IS_PLAYER_ACE_ALLOWED
+-- @param playerSrc :
+-- @param object :
 function Global.IsPlayerAceAllowed(playerSrc, object)
 	return _in(0xdedae23d, _ts(playerSrc), _ts(object), _r)
 end
@@ -2193,6 +2246,8 @@ function Global.IsPointInsideColshape(colShapeId, x, y, z)
 end
 
 --- IS_PRINCIPAL_ACE_ALLOWED
+-- @param principal :
+-- @param object :
 function Global.IsPrincipalAceAllowed(principal, object)
 	return _in(0x37cf52ce, _ts(principal), _ts(object), _r)
 end
@@ -2205,21 +2260,28 @@ function Global.IsTrainCaboose(train)
 end
 
 --- IS_VEHICLE_ENGINE_STARTING
+-- @param vehicle :
 function Global.IsVehicleEngineStarting(vehicle)
 	return _in(0xbb340d04, vehicle, _r)
 end
 
 --- IS_VEHICLE_EXTRA_TURNED_ON
+-- @param vehicle :
+-- @param extraId :
 function Global.IsVehicleExtraTurnedOn(vehicle, extraId)
 	return _in(0x42098b5, vehicle, extraId, _r)
 end
 
 --- IS_VEHICLE_SIREN_ON
+-- @param vehicle :
 function Global.IsVehicleSirenOn(vehicle)
 	return _in(0x25eb5873, vehicle, _r)
 end
 
 --- IS_VEHICLE_TYRE_BURST
+-- @param vehicle :
+-- @param wheelID :
+-- @param completely :
 function Global.IsVehicleTyreBurst(vehicle, wheelID, completely)
 	return _in(0x48c80210, vehicle, wheelID, completely, _r)
 end
@@ -2278,6 +2340,7 @@ function Global.MumbleSetPlayerMuted(playerSrc, toggle)
 end
 
 --- NETWORK_GET_ENTITY_FROM_NETWORK_ID
+-- @param netId :
 function Global.NetworkGetEntityFromNetworkId(netId)
 	return _in(0x5b912c3f, netId, _ri)
 end
@@ -2297,6 +2360,7 @@ function Global.NetworkGetFirstEntityOwner(entity)
 end
 
 --- NETWORK_GET_NETWORK_ID_FROM_ENTITY
+-- @param entity :
 function Global.NetworkGetNetworkIdFromEntity(entity)
 	return _in(0x9e35dab6, entity, _ri)
 end
@@ -2308,11 +2372,14 @@ function Global.NetworkGetVoiceProximityOverrideForPlayer(playerSrc)
 end
 
 --- PERFORM_HTTP_REQUEST_INTERNAL
+-- @param requestData :
+-- @param requestDataLength :
 function Global.PerformHttpRequestInternal(requestData, requestDataLength)
 	return _in(0x8e8cc653, _ts(requestData), requestDataLength, _ri)
 end
 
 --- PERFORM_HTTP_REQUEST_INTERNAL_EX
+-- @param requestData :
 function Global.PerformHttpRequestInternalEx(requestData)
 	local requestData_bytes, requestData_len = _obj(requestData)
 	return _in(0x6b171e87, requestData_bytes, requestData_len, _ri)
@@ -2526,6 +2593,8 @@ function Global.SetColshapeEntityType(colShapeId, entityType, value)
 end
 
 --- SET_CONVAR
+-- @param varName :
+-- @param value :
 function Global.SetConvar(varName, value)
 	return _in(0x341b16d2, _ts(varName), _ts(value))
 end
@@ -2538,6 +2607,8 @@ function Global.SetConvarReplicated(varName, value)
 end
 
 --- SET_CONVAR_SERVER_INFO
+-- @param varName :
+-- @param value :
 function Global.SetConvarServerInfo(varName, value)
 	return _in(0x9338d547, _ts(varName), _ts(value))
 end
@@ -2642,6 +2713,7 @@ function Global.SetEntityVelocity(entity, x, y, z)
 end
 
 --- SET_GAME_TYPE
+-- @param gametypeName :
 function Global.SetGameType(gametypeName)
 	return _in(0xf90b7469, _ts(gametypeName))
 end
@@ -2684,6 +2756,7 @@ function Global.SetHttpHandler(handler)
 end
 
 --- SET_MAP_NAME
+-- @param mapName :
 function Global.SetMapName(mapName)
 	return _in(0xb7ba82dc, _ts(mapName))
 end
@@ -3612,6 +3685,10 @@ function Global.SetRoutingBucketPopulationEnabled(bucketId, mode)
 end
 
 --- Internal function for setting a state bag value.
+-- @param bagName :
+-- @param keyName :
+-- @param valueData :
+-- @param valueLength :
 -- @param replicated :
 function Global.SetStateBagValue(bagName, keyName, valueData, valueLength, replicated)
 	return _in(0x8d50e33a, _ts(bagName), _ts(keyName), _ts(valueData), valueLength, replicated)
@@ -3714,6 +3791,7 @@ function Global.StartFindKvp(prefix)
 end
 
 --- START_RESOURCE
+-- @param resourceName :
 function Global.StartResource(resourceName)
 	return _in(0x29b440dc, _ts(resourceName), _r)
 end
@@ -3727,6 +3805,7 @@ function Global.StateBagHasKey(bagName, key)
 end
 
 --- STOP_RESOURCE
+-- @param resourceName :
 function Global.StopResource(resourceName)
 	return _in(0x21783161, _ts(resourceName), _r)
 end
@@ -3974,26 +4053,42 @@ function Global.TaskWarpPedIntoVehicle(ped, vehicle, seatIndex)
 end
 
 --- TEMP_BAN_PLAYER
+-- @param playerSrc :
+-- @param reason :
 function Global.TempBanPlayer(playerSrc, reason)
 	return _in(0x1e35dbba, _ts(playerSrc), _ts(reason))
 end
 
 --- The backing function for TriggerClientEvent.
+-- @param eventName :
+-- @param eventTarget :
+-- @param eventPayload :
+-- @param payloadLength :
 function Global.TriggerClientEventInternal(eventName, eventTarget, eventPayload, payloadLength)
 	return _in(0x2f7a49e6, _ts(eventName), _ts(eventTarget), _ts(eventPayload), payloadLength)
 end
 
 --- The backing function for TriggerEvent.
+-- @param eventName :
+-- @param eventPayload :
+-- @param payloadLength :
 function Global.TriggerEventInternal(eventName, eventPayload, payloadLength)
 	return _in(0x91310870, _ts(eventName), _ts(eventPayload), payloadLength)
 end
 
 --- The backing function for TriggerLatentClientEvent.
+-- @param eventName :
+-- @param eventTarget :
+-- @param eventPayload :
+-- @param payloadLength :
+-- @param bps :
 function Global.TriggerLatentClientEventInternal(eventName, eventTarget, eventPayload, payloadLength, bps)
 	return _in(0x70b35890, _ts(eventName), _ts(eventTarget), _ts(eventPayload), payloadLength, bps)
 end
 
 --- VERIFY_PASSWORD_HASH
+-- @param password :
+-- @param hash :
 function Global.VerifyPasswordHash(password, hash)
 	return _in(0x2e310acd, _ts(password), _ts(hash), _r)
 end

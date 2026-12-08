@@ -445,6 +445,7 @@ global.DeleteEntity = function (entity) {
 
 /**
  * DELETE_FUNCTION_REFERENCE
+ * @param referenceIdentity :
  */
 global.DeleteFunctionReference = function (referenceIdentity) {
 	return _in(0x00000000, 0x1e86f206, _ts(referenceIdentity));
@@ -494,6 +495,7 @@ global.DoesColshapeExist = function (colShapeId) {
 
 /**
  * DOES_ENTITY_EXIST
+ * @param entity :
  */
 global.DoesEntityExist = function (entity) {
 	return _in(0x00000000, 0x3ac90869, entity, _r);
@@ -539,6 +541,8 @@ global.DoesTrainStopAtStations = function (train) {
 
 /**
  * DROP_PLAYER
+ * @param playerSrc :
+ * @param reason :
  */
 global.DropPlayer = function (playerSrc, reason) {
 	return _in(0x00000000, 0xba0613e1, _ts(playerSrc), _ts(reason));
@@ -546,6 +550,7 @@ global.DropPlayer = function (playerSrc, reason) {
 
 /**
  * DUPLICATE_FUNCTION_REFERENCE
+ * @param referenceIdentity :
  */
 global.DuplicateFunctionReference = function (referenceIdentity) {
 	return _in(0x00000000, 0xf4e2079d, _ts(referenceIdentity), _r, _s);
@@ -553,6 +558,7 @@ global.DuplicateFunctionReference = function (referenceIdentity) {
 
 /**
  * ENABLE_ENHANCED_HOST_SUPPORT
+ * @param enabled :
  */
 global.EnableEnhancedHostSupport = function (enabled) {
 	return _in(0x00000000, 0xf97b1c93, enabled);
@@ -569,6 +575,7 @@ global.EndFindKvp = function (handle) {
 
 /**
  * Internal function for ensuring an entity has a state bag.
+ * @param entity :
  */
 global.EnsureEntityStateBag = function (entity) {
 	return _in(0x00000000, 0x3bb78f05, entity);
@@ -576,6 +583,7 @@ global.EnsureEntityStateBag = function (entity) {
 
 /**
  * Depending on your use case you may need to use `add_acl resource.<your_resource_name> command.<command_name> allow` to use this native in your resource.
+ * @param commandString :
  */
 global.ExecuteCommand = function (commandString) {
 	return _in(0x00000000, 0x561c060b, _ts(commandString));
@@ -592,6 +600,7 @@ global.FindKvp = function (handle) {
 
 /**
  * FLAG_SERVER_AS_PRIVATE
+ * @param private_ :
  */
 global.FlagServerAsPrivate = function (private_) {
 	return _in(0x00000000, 0x13b6855d, private_);
@@ -607,6 +616,7 @@ global.FlushResourceKvp = function () {
 
 /**
  * An internal function for converting a stack trace object to a string.
+ * @param traceData :
  */
 global.FormatStackTrace = function (traceData) {
 	return _in(0x00000000, 0xd70c3bca, ...(_obj(traceData)), _r, _s);
@@ -815,26 +825,11 @@ global.GetCurrentResourceName = function () {
 };
 
 /**
- * ### Supported types
- * -   [1] &#x3A; Peds (including animals) and players.
- * -   [2] &#x3A; Vehicles.
- * -   [3] &#x3A; Objects (props), doors, and projectiles.
- * ### Coordinates need to be send unpacked (x,y,z)
- * ```lua
- * -- Define the allowed model hashes
- * local allowedModelHashes = { GetHashKey("p_crate03x"), GetHashKey("p_crate22x") }
- * -- Get the player's current coordinates
- * local playerCoords = GetEntityCoords(PlayerPedId())
- * -- Retrieve all entities of type Object (type 3) within a radius of 10.0 units
- * -- that match the allowed model hashes
- * -- and sort output entities by distance
- * local entities = GetEntitiesInRadius(playerCoords.x, playerCoords.y, playerCoords.z, 10.0, 3, true, allowedModelHashes)
- * -- Iterate through the list of entities and print their ids
- * for i = 1, #entities do
- * local entity = entities[i]
- * print(entity)
- * end
- * ```
+ * **Supported types:**
+ * -   `1`: Peds (including animals) and players.
+ * -   `2`: Vehicles.
+ * -   `3`: Objects (props), doors, and projectiles.
+ * Coordinates need to be send unpacked (x,y,z)
  * @param x The X coordinate.
  * @param y The Y coordinate.
  * @param z The Z coordinate.
@@ -887,6 +882,7 @@ global.GetEntityFromStateBagName = function (bagName) {
 
 /**
  * GET_ENTITY_HEADING
+ * @param entity :
  */
 global.GetEntityHeading = function (entity) {
 	return _in(0x00000000, 0x972cc383, entity, _r, _rf);
@@ -905,6 +901,7 @@ global.GetEntityHealth = function (entity) {
 
 /**
  * Currently it only works with peds.
+ * @param entity :
  */
 global.GetEntityMaxHealth = function (entity) {
 	return _in(0x00000000, 0xc7ae6aa1, entity, _r, _ri);
@@ -912,6 +909,7 @@ global.GetEntityMaxHealth = function (entity) {
 
 /**
  * GET_ENTITY_MODEL
+ * @param entity :
  */
 global.GetEntityModel = function (entity) {
 	return _in(0x00000000, 0xdafcb3ec, entity, _r, _ri);
@@ -932,17 +930,17 @@ global.GetEntityOrphanMode = function (entity) {
  * @return Returns the population type ID, defined by the below enumeration:```cpp
  * 		enum ePopulationType
  * 		{
- * 			POPTYPE_UNKNOWN = 0,
- * 			POPTYPE_RANDOM_PERMANENT,
- * 			POPTYPE_RANDOM_PARKED,
- * 			POPTYPE_RANDOM_PATROL,
- * 			POPTYPE_RANDOM_SCENARIO,
- * 			POPTYPE_RANDOM_AMBIENT,
- * 			POPTYPE_PERMANENT,
- * 			POPTYPE_MISSION,
- * 			POPTYPE_REPLAY,
- * 			POPTYPE_CACHE,
- * 			POPTYPE_TOOL
+ * 		    POPTYPE_UNKNOWN = 0,
+ * 		    POPTYPE_RANDOM_PERMANENT,
+ * 		    POPTYPE_RANDOM_PARKED,
+ * 		    POPTYPE_RANDOM_PATROL,
+ * 		    POPTYPE_RANDOM_SCENARIO,
+ * 		    POPTYPE_RANDOM_AMBIENT,
+ * 		    POPTYPE_PERMANENT,
+ * 		    POPTYPE_MISSION,
+ * 		    POPTYPE_REPLAY,
+ * 		    POPTYPE_CACHE,
+ * 		    POPTYPE_TOOL
  * 		};
  * 		```
  */
@@ -961,6 +959,7 @@ global.GetEntityRemoteSyncedScenesAllowed = function (entity) {
 
 /**
  * GET_ENTITY_ROTATION
+ * @param entity :
  */
 global.GetEntityRotation = function (entity) {
 	return _in(0x00000000, 0x8ff45b04, entity, _r, _rv);
@@ -968,6 +967,7 @@ global.GetEntityRotation = function (entity) {
 
 /**
  * GET_ENTITY_ROTATION_VELOCITY
+ * @param entity :
  */
 global.GetEntityRotationVelocity = function (entity) {
 	return _in(0x00000000, 0x9bf8a73f, entity, _r, _rv);
@@ -985,6 +985,7 @@ global.GetEntityRoutingBucket = function (entity) {
 
 /**
  * GET_ENTITY_SCRIPT
+ * @param entity :
  */
 global.GetEntityScript = function (entity) {
 	return _in(0x00000000, 0xb7f70784, entity, _r, _s);
@@ -1034,6 +1035,7 @@ global.GetEntityType = function (entity) {
 
 /**
  * GET_ENTITY_VELOCITY
+ * @param entity :
  */
 global.GetEntityVelocity = function (entity) {
 	return _in(0x00000000, 0xc14c9b6b, entity, _r, _rv);
@@ -1119,6 +1121,7 @@ global.GetGameTimer = function () {
 
 /**
  * This native converts the passed string to a hash.
+ * @param model :
  */
 global.GetHashKey = function (model) {
 	return _in(0x00000000, 0x98eff6f1, _ts(model), _r, _ri);
@@ -1282,6 +1285,7 @@ global.GetIsHeliEngineRunning = function (heli) {
 
 /**
  * GET_IS_VEHICLE_ENGINE_RUNNING
+ * @param vehicle :
  */
 global.GetIsVehicleEngineRunning = function (vehicle) {
 	return _in(0x00000000, 0x7dc6d022, vehicle, _r);
@@ -1289,6 +1293,7 @@ global.GetIsVehicleEngineRunning = function (vehicle) {
 
 /**
  * GET_IS_VEHICLE_PRIMARY_COLOUR_CUSTOM
+ * @param vehicle :
  */
 global.GetIsVehiclePrimaryColourCustom = function (vehicle) {
 	return _in(0x00000000, 0xd7ec8760, vehicle, _r);
@@ -1296,6 +1301,7 @@ global.GetIsVehiclePrimaryColourCustom = function (vehicle) {
 
 /**
  * GET_IS_VEHICLE_SECONDARY_COLOUR_CUSTOM
+ * @param vehicle :
  */
 global.GetIsVehicleSecondaryColourCustom = function (vehicle) {
 	return _in(0x00000000, 0x288ad228, vehicle, _r);
@@ -1331,7 +1337,7 @@ global.GetMount = function (ped) {
 
 /**
  * Gets the specific entity type (as an integer), which can be one of the following defined down below:
- * #### FiveM:
+ * **FiveM**
  * ```cpp
  * enum eNetObjEntityType
  * {
@@ -1351,7 +1357,7 @@ global.GetMount = function (ped) {
  * Train = 13
  * };
  * ```
- * #### RedM:
+ * **RedM**
  * ```cpp
  * enum eNetObjEntityType
  * {
@@ -1396,6 +1402,7 @@ global.GetNetTypeFromEntity = function (entity) {
 
 /**
  * GET_NUM_PLAYER_IDENTIFIERS
+ * @param playerSrc :
  */
 global.GetNumPlayerIdentifiers = function (playerSrc) {
 	return _in(0x00000000, 0xff7f66ab, _ts(playerSrc), _r, _ri);
@@ -1410,6 +1417,7 @@ global.GetNumPlayerIndices = function () {
 
 /**
  * GET_NUM_PLAYER_TOKENS
+ * @param playerSrc :
  */
 global.GetNumPlayerTokens = function (playerSrc) {
 	return _in(0x00000000, 0x619e4a3d, _ts(playerSrc), _r, _ri);
@@ -1434,6 +1442,7 @@ global.GetNumResources = function () {
 
 /**
  * GET_PASSWORD_HASH
+ * @param password :
  */
 global.GetPasswordHash = function (password) {
 	return _in(0x00000000, 0x23473ea4, _ts(password), _r, _s);
@@ -1441,6 +1450,7 @@ global.GetPasswordHash = function (password) {
 
 /**
  * GET_PED_ARMOUR
+ * @param ped :
  */
 global.GetPedArmour = function (ped) {
 	return _in(0x00000000, 0x2ce311a7, ped, _r, _ri);
@@ -1448,6 +1458,7 @@ global.GetPedArmour = function (ped) {
 
 /**
  * GET_PED_CAUSE_OF_DEATH
+ * @param ped :
  */
 global.GetPedCauseOfDeath = function (ped) {
 	return _in(0x00000000, 0x63458c27, ped, _r, _ri);
@@ -1474,6 +1485,7 @@ global.GetPedInVehicleSeat = function (vehicle, seatIndex) {
 
 /**
  * GET_PED_MAX_HEALTH
+ * @param ped :
  */
 global.GetPedMaxHealth = function (ped) {
 	return _in(0x00000000, 0xa45b6c8d, ped, _r, _ri);
@@ -1557,6 +1569,7 @@ global.GetPlayerCameraRotation = function (playerSrc) {
 
 /**
  * GET_PLAYER_ENDPOINT
+ * @param playerSrc :
  */
 global.GetPlayerEndpoint = function (playerSrc) {
 	return _in(0x00000000, 0xfee404f9, _ts(playerSrc), _r, _s);
@@ -1582,6 +1595,7 @@ global.GetPlayerFocusPos = function (playerSrc) {
 
 /**
  * GET_PLAYER_FROM_INDEX
+ * @param index :
  */
 global.GetPlayerFromIndex = function (index) {
 	return _in(0x00000000, 0xc8a9ce08, index, _r, _s);
@@ -1598,6 +1612,7 @@ global.GetPlayerFromStateBagName = function (bagName) {
 
 /**
  * GET_PLAYER_GUID
+ * @param playerSrc :
  */
 global.GetPlayerGuid = function (playerSrc) {
 	return _in(0x00000000, 0xe52d9680, _ts(playerSrc), _r, _s);
@@ -1606,6 +1621,8 @@ global.GetPlayerGuid = function (playerSrc) {
 /**
  * To get the number of identifiers, use [GET_NUM_PLAYER_IDENTIFIERS](#_0xFF7F66AB)
  * To get a specific type of identifier, use [GET_PLAYER_IDENTIFIER_BY_TYPE](#_0xA61C8FC6)
+ * @param playerSrc :
+ * @param identiferIndex :
  * @return Returns the identifier at the specific index, if out of bounds returns `null`
  */
 global.GetPlayerIdentifier = function (playerSrc, identiferIndex) {
@@ -1634,6 +1651,7 @@ global.GetPlayerInvincible = function (playerSrc) {
 
 /**
  * GET_PLAYER_LAST_MSG
+ * @param playerSrc :
  */
 global.GetPlayerLastMsg = function (playerSrc) {
 	return _in(0x00000000, 0x427e8e6a, _ts(playerSrc), _r, _ri);
@@ -1666,6 +1684,7 @@ global.GetPlayerMeleeWeaponDamageModifier = function (playerId) {
 
 /**
  * GET_PLAYER_NAME
+ * @param playerSrc :
  */
 global.GetPlayerName = function (playerSrc) {
 	return _in(0x00000000, 0x406b4b20, _ts(playerSrc), _r, _s);
@@ -1717,6 +1736,7 @@ global.GetPlayerPeerStatistics = function (playerSrc, peerStatistic) {
 
 /**
  * See [GET_PLAYER_PEER_STATISTICS](#_0x9A928294) if you want more detailed information, like packet loss, and packet/rtt variance
+ * @param playerSrc :
  * @return Returns the mean amount of time a packet takes to get to the client
  */
 global.GetPlayerPing = function (playerSrc) {
@@ -1906,7 +1926,7 @@ global.GetResourceKvpString = function (key) {
  * See also: [Resource manifest](https://docs.fivem.net/docs/scripting-reference/resource-manifest/)
  * @param resourceName The resource name.
  * @param metadataKey The key in the resource manifest.
- * @param index The value index, in a range from [0..GET_NUM_RESOURCE_METDATA-1].
+ * @param index The value index, in a range from `[0..GET_NUM_RESOURCE_METDATA-1]`.
  */
 global.GetResourceMetadata = function (resourceName, metadataKey, index) {
 	return _in(0x00000000, 0x964bab1d, _ts(resourceName), _ts(metadataKey), index, _r, _s);
@@ -1960,6 +1980,8 @@ global.GetStateBagKeys = function (bagName) {
 
 /**
  * Returns the value of a state bag key.
+ * @param bagName :
+ * @param key :
  * @return Value.
  */
 global.GetStateBagValue = function (bagName, key) {
@@ -2068,6 +2090,7 @@ global.GetTrainTrackIndex = function (train) {
 
 /**
  * GET_VEHICLE_BODY_HEALTH
+ * @param vehicle :
  */
 global.GetVehicleBodyHealth = function (vehicle) {
 	return _in(0x00000000, 0x2b2fcc28, vehicle, _r, _rf);
@@ -2075,6 +2098,7 @@ global.GetVehicleBodyHealth = function (vehicle) {
 
 /**
  * GET_VEHICLE_COLOURS
+ * @param vehicle :
  * @param colorPrimary :
  * @param colorSecondary :
  */
@@ -2084,6 +2108,7 @@ global.GetVehicleColours = function (vehicle) {
 
 /**
  * GET_VEHICLE_CUSTOM_PRIMARY_COLOUR
+ * @param vehicle :
  * @param r :
  * @param g :
  * @param b :
@@ -2094,6 +2119,7 @@ global.GetVehicleCustomPrimaryColour = function (vehicle) {
 
 /**
  * GET_VEHICLE_CUSTOM_SECONDARY_COLOUR
+ * @param vehicle :
  * @param r :
  * @param g :
  * @param b :
@@ -2104,6 +2130,7 @@ global.GetVehicleCustomSecondaryColour = function (vehicle) {
 
 /**
  * GET_VEHICLE_DASHBOARD_COLOUR
+ * @param vehicle :
  * @param color :
  */
 global.GetVehicleDashboardColour = function (vehicle, color) {
@@ -2112,6 +2139,7 @@ global.GetVehicleDashboardColour = function (vehicle, color) {
 
 /**
  * GET_VEHICLE_DIRT_LEVEL
+ * @param vehicle :
  */
 global.GetVehicleDirtLevel = function (vehicle) {
 	return _in(0x00000000, 0xfd15c065, vehicle, _r, _rf);
@@ -2151,6 +2179,7 @@ global.GetVehicleDoorStatus = function (vehicle, doorIndex) {
 
 /**
  * Currently it only works when set to "all players".
+ * @param vehicle :
  */
 global.GetVehicleDoorsLockedForPlayer = function (vehicle) {
 	return _in(0x00000000, 0x1dc50247, vehicle, _r, _ri);
@@ -2158,6 +2187,7 @@ global.GetVehicleDoorsLockedForPlayer = function (vehicle) {
 
 /**
  * GET_VEHICLE_ENGINE_HEALTH
+ * @param vehicle :
  */
 global.GetVehicleEngineHealth = function (vehicle) {
 	return _in(0x00000000, 0x8880038a, vehicle, _r, _rf);
@@ -2165,6 +2195,7 @@ global.GetVehicleEngineHealth = function (vehicle) {
 
 /**
  * GET_VEHICLE_EXTRA_COLOURS
+ * @param vehicle :
  * @param pearlescentColor :
  * @param wheelColor :
  */
@@ -2183,6 +2214,7 @@ global.GetVehicleFlightNozzlePosition = function (vehicle) {
 
 /**
  * GET_VEHICLE_HANDBRAKE
+ * @param vehicle :
  */
 global.GetVehicleHandbrake = function (vehicle) {
 	return _in(0x00000000, 0x483b013c, vehicle, _r);
@@ -2190,6 +2222,7 @@ global.GetVehicleHandbrake = function (vehicle) {
 
 /**
  * GET_VEHICLE_HEADLIGHTS_COLOUR
+ * @param vehicle :
  */
 global.GetVehicleHeadlightsColour = function (vehicle) {
 	return _in(0x00000000, 0xd7147656, vehicle, _r, _ri);
@@ -2224,6 +2257,7 @@ global.GetVehicleHornType = function (vehicle) {
 
 /**
  * GET_VEHICLE_INTERIOR_COLOUR
+ * @param vehicle :
  * @param color :
  */
 global.GetVehicleInteriorColour = function (vehicle, color) {
@@ -2232,6 +2266,7 @@ global.GetVehicleInteriorColour = function (vehicle, color) {
 
 /**
  * GET_VEHICLE_LIGHTS_STATE
+ * @param vehicle :
  * @param lightsOn :
  * @param highbeamsOn :
  */
@@ -2241,6 +2276,7 @@ global.GetVehicleLightsState = function (vehicle) {
 
 /**
  * GET_VEHICLE_LIVERY
+ * @param vehicle :
  */
 global.GetVehicleLivery = function (vehicle) {
 	return _in(0x00000000, 0xec82a51d, vehicle, _r, _ri);
@@ -2288,6 +2324,7 @@ global.GetVehicleNeonEnabled = function (vehicle, neonIndex) {
 
 /**
  * GET_VEHICLE_NUMBER_PLATE_TEXT
+ * @param vehicle :
  */
 global.GetVehicleNumberPlateText = function (vehicle) {
 	return _in(0x00000000, 0xe8522d58, vehicle, _r, _s);
@@ -2295,6 +2332,7 @@ global.GetVehicleNumberPlateText = function (vehicle) {
 
 /**
  * GET_VEHICLE_NUMBER_PLATE_TEXT_INDEX
+ * @param vehicle :
  */
 global.GetVehicleNumberPlateTextIndex = function (vehicle) {
 	return _in(0x00000000, 0x499747b6, vehicle, _r, _ri);
@@ -2312,6 +2350,7 @@ global.GetVehiclePedIsIn = function (ped, lastVehicle) {
 
 /**
  * GET_VEHICLE_PETROL_TANK_HEALTH
+ * @param vehicle :
  */
 global.GetVehiclePetrolTankHealth = function (vehicle) {
 	return _in(0x00000000, 0xe41595ce, vehicle, _r, _rf);
@@ -2319,6 +2358,7 @@ global.GetVehiclePetrolTankHealth = function (vehicle) {
 
 /**
  * GET_VEHICLE_RADIO_STATION_INDEX
+ * @param vehicle :
  */
 global.GetVehicleRadioStationIndex = function (vehicle) {
 	return _in(0x00000000, 0x57037960, vehicle, _r, _ri);
@@ -2326,6 +2366,7 @@ global.GetVehicleRadioStationIndex = function (vehicle) {
 
 /**
  * GET_VEHICLE_ROOF_LIVERY
+ * @param vehicle :
  */
 global.GetVehicleRoofLivery = function (vehicle) {
 	return _in(0x00000000, 0x0872cf42, vehicle, _r, _ri);
@@ -2333,6 +2374,7 @@ global.GetVehicleRoofLivery = function (vehicle) {
 
 /**
  * GET_VEHICLE_STEERING_ANGLE
+ * @param vehicle :
  */
 global.GetVehicleSteeringAngle = function (vehicle) {
 	return _in(0x00000000, 0x1382fcea, vehicle, _r, _rf);
@@ -2340,7 +2382,8 @@ global.GetVehicleSteeringAngle = function (vehicle) {
 
 /**
  * GET_VEHICLE_TOTAL_REPAIRS
- * @return Returns the total amount of repairs. Each repair will increase the count to make it possible to detect client repairs. 
+ * @param vehicle :
+ * @return Returns the total amount of repairs. Each repair will increase the count to make it possible to detect client repairs.
  * 		The value has a range from 0 to 15. Next value after 15 is 0.
  */
 global.GetVehicleTotalRepairs = function (vehicle) {
@@ -2368,6 +2411,7 @@ global.GetVehicleType = function (vehicle) {
 
 /**
  * GET_VEHICLE_TYRE_SMOKE_COLOR
+ * @param vehicle :
  * @param r :
  * @param g :
  * @param b :
@@ -2378,6 +2422,7 @@ global.GetVehicleTyreSmokeColor = function (vehicle) {
 
 /**
  * GET_VEHICLE_WHEEL_TYPE
+ * @param vehicle :
  */
 global.GetVehicleWheelType = function (vehicle) {
 	return _in(0x00000000, 0xda58d7ae, vehicle, _r, _ri);
@@ -2385,6 +2430,7 @@ global.GetVehicleWheelType = function (vehicle) {
 
 /**
  * GET_VEHICLE_WINDOW_TINT
+ * @param vehicle :
  */
 global.GetVehicleWindowTint = function (vehicle) {
 	return _in(0x00000000, 0x13d53892, vehicle, _r, _ri);
@@ -2406,6 +2452,7 @@ global.GiveWeaponToPed = function (ped, weaponHash, ammoCount, isHidden, bForceI
 
 /**
  * HAS_ENTITY_BEEN_MARKED_AS_NO_LONGER_NEEDED
+ * @param vehicle :
  */
 global.HasEntityBeenMarkedAsNoLongerNeeded = function (vehicle) {
 	return _in(0x00000000, 0x9c9a3be0, vehicle, _r);
@@ -2422,6 +2469,7 @@ global.HasVehicleBeenDamagedByBullets = function (vehicle) {
 
 /**
  * HAS_VEHICLE_BEEN_OWNED_BY_PLAYER
+ * @param vehicle :
  */
 global.HasVehicleBeenOwnedByPlayer = function (vehicle) {
 	return _in(0x00000000, 0xe4e83a5b, vehicle, _r);
@@ -2429,6 +2477,7 @@ global.HasVehicleBeenOwnedByPlayer = function (vehicle) {
 
 /**
  * IS_ACE_ALLOWED
+ * @param object :
  */
 global.IsAceAllowed = function (object) {
 	return _in(0x00000000, 0x7ebb9929, _ts(object), _r);
@@ -2535,6 +2584,7 @@ global.IsEntityPositionFrozen = function (entity) {
 
 /**
  * This native checks if the given entity is visible.
+ * @param entity :
  * @return Returns `true` if the entity is visible, `false` otherwise.
  */
 global.IsEntityVisible = function (entity) {
@@ -2570,6 +2620,7 @@ global.IsHeliTailBoomBroken = function (heli) {
 
 /**
  * This native checks if the given ped is a player.
+ * @param ped :
  * @return Returns `true` if the ped is a player, `false` otherwise.
  */
 global.IsPedAPlayer = function (ped) {
@@ -2642,6 +2693,8 @@ global.IsPedUsingActionMode = function (ped) {
 
 /**
  * IS_PLAYER_ACE_ALLOWED
+ * @param playerSrc :
+ * @param object :
  */
 global.IsPlayerAceAllowed = function (playerSrc, object) {
 	return _in(0x00000000, 0xdedae23d, _ts(playerSrc), _ts(object), _r);
@@ -2709,6 +2762,8 @@ global.IsPointInsideColshape = function (colShapeId, x, y, z) {
 
 /**
  * IS_PRINCIPAL_ACE_ALLOWED
+ * @param principal :
+ * @param object :
  */
 global.IsPrincipalAceAllowed = function (principal, object) {
 	return _in(0x00000000, 0x37cf52ce, _ts(principal), _ts(object), _r);
@@ -2725,6 +2780,7 @@ global.IsTrainCaboose = function (train) {
 
 /**
  * IS_VEHICLE_ENGINE_STARTING
+ * @param vehicle :
  */
 global.IsVehicleEngineStarting = function (vehicle) {
 	return _in(0x00000000, 0xbb340d04, vehicle, _r);
@@ -2732,6 +2788,8 @@ global.IsVehicleEngineStarting = function (vehicle) {
 
 /**
  * IS_VEHICLE_EXTRA_TURNED_ON
+ * @param vehicle :
+ * @param extraId :
  */
 global.IsVehicleExtraTurnedOn = function (vehicle, extraId) {
 	return _in(0x00000000, 0x042098b5, vehicle, extraId, _r);
@@ -2739,6 +2797,7 @@ global.IsVehicleExtraTurnedOn = function (vehicle, extraId) {
 
 /**
  * IS_VEHICLE_SIREN_ON
+ * @param vehicle :
  */
 global.IsVehicleSirenOn = function (vehicle) {
 	return _in(0x00000000, 0x25eb5873, vehicle, _r);
@@ -2746,6 +2805,9 @@ global.IsVehicleSirenOn = function (vehicle) {
 
 /**
  * IS_VEHICLE_TYRE_BURST
+ * @param vehicle :
+ * @param wheelID :
+ * @param completely :
  */
 global.IsVehicleTyreBurst = function (vehicle, wheelID, completely) {
 	return _in(0x00000000, 0x48c80210, vehicle, wheelID, completely, _r);
@@ -2820,6 +2882,7 @@ global.MumbleSetPlayerMuted = function (playerSrc, toggle) {
 
 /**
  * NETWORK_GET_ENTITY_FROM_NETWORK_ID
+ * @param netId :
  */
 global.NetworkGetEntityFromNetworkId = function (netId) {
 	return _in(0x00000000, 0x5b912c3f, netId, _r, _ri);
@@ -2845,6 +2908,7 @@ global.NetworkGetFirstEntityOwner = function (entity) {
 
 /**
  * NETWORK_GET_NETWORK_ID_FROM_ENTITY
+ * @param entity :
  */
 global.NetworkGetNetworkIdFromEntity = function (entity) {
 	return _in(0x00000000, 0x9e35dab6, entity, _r, _ri);
@@ -2860,6 +2924,8 @@ global.NetworkGetVoiceProximityOverrideForPlayer = function (playerSrc) {
 
 /**
  * PERFORM_HTTP_REQUEST_INTERNAL
+ * @param requestData :
+ * @param requestDataLength :
  */
 global.PerformHttpRequestInternal = function (requestData, requestDataLength) {
 	return _in(0x00000000, 0x8e8cc653, _ts(requestData), requestDataLength, _r, _ri);
@@ -2867,6 +2933,7 @@ global.PerformHttpRequestInternal = function (requestData, requestDataLength) {
 
 /**
  * PERFORM_HTTP_REQUEST_INTERNAL_EX
+ * @param requestData :
  */
 global.PerformHttpRequestInternalEx = function (requestData) {
 	return _in(0x00000000, 0x6b171e87, ...(_obj(requestData)), _r, _ri);
@@ -3123,6 +3190,8 @@ global.SetColshapeEntityType = function (colShapeId, entityType, value) {
 
 /**
  * SET_CONVAR
+ * @param varName :
+ * @param value :
  */
 global.SetConvar = function (varName, value) {
 	return _in(0x00000000, 0x341b16d2, _ts(varName), _ts(value));
@@ -3139,6 +3208,8 @@ global.SetConvarReplicated = function (varName, value) {
 
 /**
  * SET_CONVAR_SERVER_INFO
+ * @param varName :
+ * @param value :
  */
 global.SetConvarServerInfo = function (varName, value) {
 	return _in(0x00000000, 0x9338d547, _ts(varName), _ts(value));
@@ -3265,6 +3336,7 @@ global.SetEntityVelocity = function (entity, x, y, z) {
 
 /**
  * SET_GAME_TYPE
+ * @param gametypeName :
  */
 global.SetGameType = function (gametypeName) {
 	return _in(0x00000000, 0xf90b7469, _ts(gametypeName));
@@ -3311,6 +3383,7 @@ global.SetHttpHandler = function (handler) {
 
 /**
  * SET_MAP_NAME
+ * @param mapName :
  */
 global.SetMapName = function (mapName) {
 	return _in(0x00000000, 0xb7ba82dc, _ts(mapName));
@@ -4309,6 +4382,10 @@ global.SetRoutingBucketPopulationEnabled = function (bucketId, mode) {
 
 /**
  * Internal function for setting a state bag value.
+ * @param bagName :
+ * @param keyName :
+ * @param valueData :
+ * @param valueLength :
  * @param replicated :
  */
 global.SetStateBagValue = function (bagName, keyName, valueData, valueLength, replicated) {
@@ -4435,6 +4512,7 @@ global.StartFindKvp = function (prefix) {
 
 /**
  * START_RESOURCE
+ * @param resourceName :
  */
 global.StartResource = function (resourceName) {
 	return _in(0x00000000, 0x29b440dc, _ts(resourceName), _r);
@@ -4452,6 +4530,7 @@ global.StateBagHasKey = function (bagName, key) {
 
 /**
  * STOP_RESOURCE
+ * @param resourceName :
  */
 global.StopResource = function (resourceName) {
 	return _in(0x00000000, 0x21783161, _ts(resourceName), _r);
@@ -4733,6 +4812,8 @@ global.TaskWarpPedIntoVehicle = function (ped, vehicle, seatIndex) {
 
 /**
  * TEMP_BAN_PLAYER
+ * @param playerSrc :
+ * @param reason :
  */
 global.TempBanPlayer = function (playerSrc, reason) {
 	return _in(0x00000000, 0x1e35dbba, _ts(playerSrc), _ts(reason));
@@ -4740,6 +4821,10 @@ global.TempBanPlayer = function (playerSrc, reason) {
 
 /**
  * The backing function for TriggerClientEvent.
+ * @param eventName :
+ * @param eventTarget :
+ * @param eventPayload :
+ * @param payloadLength :
  */
 global.TriggerClientEventInternal = function (eventName, eventTarget, eventPayload, payloadLength) {
 	return _in(0x00000000, 0x2f7a49e6, _ts(eventName), _ts(eventTarget), _ts(eventPayload), payloadLength);
@@ -4747,6 +4832,9 @@ global.TriggerClientEventInternal = function (eventName, eventTarget, eventPaylo
 
 /**
  * The backing function for TriggerEvent.
+ * @param eventName :
+ * @param eventPayload :
+ * @param payloadLength :
  */
 global.TriggerEventInternal = function (eventName, eventPayload, payloadLength) {
 	return _in(0x00000000, 0x91310870, _ts(eventName), _ts(eventPayload), payloadLength);
@@ -4754,6 +4842,11 @@ global.TriggerEventInternal = function (eventName, eventPayload, payloadLength) 
 
 /**
  * The backing function for TriggerLatentClientEvent.
+ * @param eventName :
+ * @param eventTarget :
+ * @param eventPayload :
+ * @param payloadLength :
+ * @param bps :
  */
 global.TriggerLatentClientEventInternal = function (eventName, eventTarget, eventPayload, payloadLength, bps) {
 	return _in(0x00000000, 0x70b35890, _ts(eventName), _ts(eventTarget), _ts(eventPayload), payloadLength, bps);
@@ -4761,6 +4854,8 @@ global.TriggerLatentClientEventInternal = function (eventName, eventTarget, even
 
 /**
  * VERIFY_PASSWORD_HASH
+ * @param password :
+ * @param hash :
  */
 global.VerifyPasswordHash = function (password, hash) {
 	return _in(0x00000000, 0x2e310acd, _ts(password), _ts(hash), _r);

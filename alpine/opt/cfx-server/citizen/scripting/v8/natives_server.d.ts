@@ -402,6 +402,7 @@ declare function DeleteEntity(entity: number): void;
 
 /**
  * DELETE_FUNCTION_REFERENCE
+ * @param referenceIdentity :
  */
 declare function DeleteFunctionReference(referenceIdentity: string): void;
 
@@ -439,6 +440,7 @@ declare function DoesColshapeExist(colShapeId: number): boolean;
 
 /**
  * DOES_ENTITY_EXIST
+ * @param entity :
  */
 declare function DoesEntityExist(entity: number): boolean;
 
@@ -474,16 +476,20 @@ declare function DoesTrainStopAtStations(train: number): boolean;
 
 /**
  * DROP_PLAYER
+ * @param playerSrc :
+ * @param reason :
  */
 declare function DropPlayer(playerSrc: string, reason: string): void;
 
 /**
  * DUPLICATE_FUNCTION_REFERENCE
+ * @param referenceIdentity :
  */
 declare function DuplicateFunctionReference(referenceIdentity: string): string;
 
 /**
  * ENABLE_ENHANCED_HOST_SUPPORT
+ * @param enabled :
  */
 declare function EnableEnhancedHostSupport(enabled: boolean): void;
 
@@ -496,11 +502,13 @@ declare function EndFindKvp(handle: number): void;
 
 /**
  * Internal function for ensuring an entity has a state bag.
+ * @param entity :
  */
 declare function EnsureEntityStateBag(entity: number): void;
 
 /**
  * Depending on your use case you may need to use `add_acl resource.<your_resource_name> command.<command_name> allow` to use this native in your resource.
+ * @param commandString :
  */
 declare function ExecuteCommand(commandString: string): void;
 
@@ -513,6 +521,7 @@ declare function FindKvp(handle: number): string;
 
 /**
  * FLAG_SERVER_AS_PRIVATE
+ * @param private_ :
  */
 declare function FlagServerAsPrivate(private_: boolean): void;
 
@@ -524,6 +533,7 @@ declare function FlushResourceKvp(): void;
 
 /**
  * An internal function for converting a stack trace object to a string.
+ * @param traceData :
  */
 declare function FormatStackTrace(traceData: any): string;
 
@@ -692,26 +702,11 @@ declare function GetCurrentPedWeapon(ped: number): number;
 declare function GetCurrentResourceName(): string;
 
 /**
- * ### Supported types
- * -   [1] &#x3A; Peds (including animals) and players.
- * -   [2] &#x3A; Vehicles.
- * -   [3] &#x3A; Objects (props), doors, and projectiles.
- * ### Coordinates need to be send unpacked (x,y,z)
- * ```lua
- * -- Define the allowed model hashes
- * local allowedModelHashes = { GetHashKey("p_crate03x"), GetHashKey("p_crate22x") }
- * -- Get the player's current coordinates
- * local playerCoords = GetEntityCoords(PlayerPedId())
- * -- Retrieve all entities of type Object (type 3) within a radius of 10.0 units
- * -- that match the allowed model hashes
- * -- and sort output entities by distance
- * local entities = GetEntitiesInRadius(playerCoords.x, playerCoords.y, playerCoords.z, 10.0, 3, true, allowedModelHashes)
- * -- Iterate through the list of entities and print their ids
- * for i = 1, #entities do
- * local entity = entities[i]
- * print(entity)
- * end
- * ```
+ * **Supported types:**
+ * -   `1`: Peds (including animals) and players.
+ * -   `2`: Vehicles.
+ * -   `3`: Objects (props), doors, and projectiles.
+ * Coordinates need to be send unpacked (x,y,z)
  * @param x The X coordinate.
  * @param y The Y coordinate.
  * @param z The Z coordinate.
@@ -754,6 +749,7 @@ declare function GetEntityFromStateBagName(bagName: string): number;
 
 /**
  * GET_ENTITY_HEADING
+ * @param entity :
  */
 declare function GetEntityHeading(entity: number): number;
 
@@ -768,11 +764,13 @@ declare function GetEntityHealth(entity: number): number;
 
 /**
  * Currently it only works with peds.
+ * @param entity :
  */
 declare function GetEntityMaxHealth(entity: number): number;
 
 /**
  * GET_ENTITY_MODEL
+ * @param entity :
  */
 declare function GetEntityModel(entity: number): number;
 
@@ -789,17 +787,17 @@ declare function GetEntityOrphanMode(entity: number): number;
  * @return Returns the population type ID, defined by the below enumeration:```cpp
 enum ePopulationType
 {
-	POPTYPE_UNKNOWN = 0,
-	POPTYPE_RANDOM_PERMANENT,
-	POPTYPE_RANDOM_PARKED,
-	POPTYPE_RANDOM_PATROL,
-	POPTYPE_RANDOM_SCENARIO,
-	POPTYPE_RANDOM_AMBIENT,
-	POPTYPE_PERMANENT,
-	POPTYPE_MISSION,
-	POPTYPE_REPLAY,
-	POPTYPE_CACHE,
-	POPTYPE_TOOL
+    POPTYPE_UNKNOWN = 0,
+    POPTYPE_RANDOM_PERMANENT,
+    POPTYPE_RANDOM_PARKED,
+    POPTYPE_RANDOM_PATROL,
+    POPTYPE_RANDOM_SCENARIO,
+    POPTYPE_RANDOM_AMBIENT,
+    POPTYPE_PERMANENT,
+    POPTYPE_MISSION,
+    POPTYPE_REPLAY,
+    POPTYPE_CACHE,
+    POPTYPE_TOOL
 };
 ```
  */
@@ -814,11 +812,13 @@ declare function GetEntityRemoteSyncedScenesAllowed(entity: number): boolean;
 
 /**
  * GET_ENTITY_ROTATION
+ * @param entity :
  */
 declare function GetEntityRotation(entity: number): number[];
 
 /**
  * GET_ENTITY_ROTATION_VELOCITY
+ * @param entity :
  */
 declare function GetEntityRotationVelocity(entity: number): number[];
 
@@ -832,6 +832,7 @@ declare function GetEntityRoutingBucket(entity: number): number;
 
 /**
  * GET_ENTITY_SCRIPT
+ * @param entity :
  */
 declare function GetEntityScript(entity: number): string;
 
@@ -875,6 +876,7 @@ declare function GetEntityType(entity: number): number;
 
 /**
  * GET_ENTITY_VELOCITY
+ * @param entity :
  */
 declare function GetEntityVelocity(entity: number): number[];
 
@@ -950,6 +952,7 @@ declare function GetGameTimer(): number;
 
 /**
  * This native converts the passed string to a hash.
+ * @param model :
  */
 declare function GetHashKey(model: string): number;
 
@@ -1075,16 +1078,19 @@ declare function GetIsHeliEngineRunning(heli: number): boolean;
 
 /**
  * GET_IS_VEHICLE_ENGINE_RUNNING
+ * @param vehicle :
  */
 declare function GetIsVehicleEngineRunning(vehicle: number): boolean;
 
 /**
  * GET_IS_VEHICLE_PRIMARY_COLOUR_CUSTOM
+ * @param vehicle :
  */
 declare function GetIsVehiclePrimaryColourCustom(vehicle: number): boolean;
 
 /**
  * GET_IS_VEHICLE_SECONDARY_COLOUR_CUSTOM
+ * @param vehicle :
  */
 declare function GetIsVehicleSecondaryColourCustom(vehicle: number): boolean;
 
@@ -1112,7 +1118,7 @@ declare function GetMount(ped: number): number;
 
 /**
  * Gets the specific entity type (as an integer), which can be one of the following defined down below:
- * #### FiveM:
+ * **FiveM**
  * ```cpp
  * enum eNetObjEntityType
  * {
@@ -1132,7 +1138,7 @@ declare function GetMount(ped: number): number;
  * Train = 13
  * };
  * ```
- * #### RedM:
+ * **RedM**
  * ```cpp
  * enum eNetObjEntityType
  * {
@@ -1175,6 +1181,7 @@ declare function GetNetTypeFromEntity(entity: number): number;
 
 /**
  * GET_NUM_PLAYER_IDENTIFIERS
+ * @param playerSrc :
  */
 declare function GetNumPlayerIdentifiers(playerSrc: string): number;
 
@@ -1185,6 +1192,7 @@ declare function GetNumPlayerIndices(): number;
 
 /**
  * GET_NUM_PLAYER_TOKENS
+ * @param playerSrc :
  */
 declare function GetNumPlayerTokens(playerSrc: string): number;
 
@@ -1203,16 +1211,19 @@ declare function GetNumResources(): number;
 
 /**
  * GET_PASSWORD_HASH
+ * @param password :
  */
 declare function GetPasswordHash(password: string): string;
 
 /**
  * GET_PED_ARMOUR
+ * @param ped :
  */
 declare function GetPedArmour(ped: number): number;
 
 /**
  * GET_PED_CAUSE_OF_DEATH
+ * @param ped :
  */
 declare function GetPedCauseOfDeath(ped: number): number;
 
@@ -1233,6 +1244,7 @@ declare function GetPedInVehicleSeat(vehicle: number, seatIndex: number): number
 
 /**
  * GET_PED_MAX_HEALTH
+ * @param ped :
  */
 declare function GetPedMaxHealth(ped: number): number;
 
@@ -1298,6 +1310,7 @@ declare function GetPlayerCameraRotation(playerSrc: string): number[];
 
 /**
  * GET_PLAYER_ENDPOINT
+ * @param playerSrc :
  */
 declare function GetPlayerEndpoint(playerSrc: string): string;
 
@@ -1317,6 +1330,7 @@ declare function GetPlayerFocusPos(playerSrc: string): number[];
 
 /**
  * GET_PLAYER_FROM_INDEX
+ * @param index :
  */
 declare function GetPlayerFromIndex(index: number): string;
 
@@ -1329,12 +1343,15 @@ declare function GetPlayerFromStateBagName(bagName: string): number;
 
 /**
  * GET_PLAYER_GUID
+ * @param playerSrc :
  */
 declare function GetPlayerGuid(playerSrc: string): string;
 
 /**
  * To get the number of identifiers, use [GET_NUM_PLAYER_IDENTIFIERS](#_0xFF7F66AB)
  * To get a specific type of identifier, use [GET_PLAYER_IDENTIFIER_BY_TYPE](#_0xA61C8FC6)
+ * @param playerSrc :
+ * @param identiferIndex :
  * @return Returns the identifier at the specific index, if out of bounds returns `null`
  */
 declare function GetPlayerIdentifier(playerSrc: string, identiferIndex: number): string;
@@ -1357,6 +1374,7 @@ declare function GetPlayerInvincible(playerSrc: string): boolean;
 
 /**
  * GET_PLAYER_LAST_MSG
+ * @param playerSrc :
  */
 declare function GetPlayerLastMsg(playerSrc: string): number;
 
@@ -1381,6 +1399,7 @@ declare function GetPlayerMeleeWeaponDamageModifier(playerId: string): number;
 
 /**
  * GET_PLAYER_NAME
+ * @param playerSrc :
  */
 declare function GetPlayerName(playerSrc: string): string;
 
@@ -1426,6 +1445,7 @@ declare function GetPlayerPeerStatistics(playerSrc: string, peerStatistic: numbe
 
 /**
  * See [GET_PLAYER_PEER_STATISTICS](#_0x9A928294) if you want more detailed information, like packet loss, and packet/rtt variance
+ * @param playerSrc :
  * @return Returns the mean amount of time a packet takes to get to the client
  */
 declare function GetPlayerPing(playerSrc: string): number;
@@ -1581,7 +1601,7 @@ declare function GetResourceKvpString(key: string): string;
  * See also: [Resource manifest](https://docs.fivem.net/docs/scripting-reference/resource-manifest/)
  * @param resourceName The resource name.
  * @param metadataKey The key in the resource manifest.
- * @param index The value index, in a range from [0..GET_NUM_RESOURCE_METDATA-1].
+ * @param index The value index, in a range from `[0..GET_NUM_RESOURCE_METDATA-1]`.
  */
 declare function GetResourceMetadata(resourceName: string, metadataKey: string, index: number): string;
 
@@ -1623,6 +1643,8 @@ declare function GetStateBagKeys(bagName: string): any;
 
 /**
  * Returns the value of a state bag key.
+ * @param bagName :
+ * @param key :
  * @return Value.
  */
 declare function GetStateBagValue(bagName: string, key: string): any;
@@ -1709,11 +1731,13 @@ declare function GetTrainTrackIndex(train: number): number;
 
 /**
  * GET_VEHICLE_BODY_HEALTH
+ * @param vehicle :
  */
 declare function GetVehicleBodyHealth(vehicle: number): number;
 
 /**
  * GET_VEHICLE_COLOURS
+ * @param vehicle :
  * @param colorPrimary :
  * @param colorSecondary :
  */
@@ -1721,6 +1745,7 @@ declare function GetVehicleColours(vehicle: number): [number, number];
 
 /**
  * GET_VEHICLE_CUSTOM_PRIMARY_COLOUR
+ * @param vehicle :
  * @param r :
  * @param g :
  * @param b :
@@ -1729,6 +1754,7 @@ declare function GetVehicleCustomPrimaryColour(vehicle: number): [number, number
 
 /**
  * GET_VEHICLE_CUSTOM_SECONDARY_COLOUR
+ * @param vehicle :
  * @param r :
  * @param g :
  * @param b :
@@ -1737,12 +1763,14 @@ declare function GetVehicleCustomSecondaryColour(vehicle: number): [number, numb
 
 /**
  * GET_VEHICLE_DASHBOARD_COLOUR
+ * @param vehicle :
  * @param color :
  */
 declare function GetVehicleDashboardColour(vehicle: number, color?: number): number;
 
 /**
  * GET_VEHICLE_DIRT_LEVEL
+ * @param vehicle :
  */
 declare function GetVehicleDirtLevel(vehicle: number): number;
 
@@ -1776,16 +1804,19 @@ declare function GetVehicleDoorStatus(vehicle: number, doorIndex: number): numbe
 
 /**
  * Currently it only works when set to "all players".
+ * @param vehicle :
  */
 declare function GetVehicleDoorsLockedForPlayer(vehicle: number): number;
 
 /**
  * GET_VEHICLE_ENGINE_HEALTH
+ * @param vehicle :
  */
 declare function GetVehicleEngineHealth(vehicle: number): number;
 
 /**
  * GET_VEHICLE_EXTRA_COLOURS
+ * @param vehicle :
  * @param pearlescentColor :
  * @param wheelColor :
  */
@@ -1800,11 +1831,13 @@ declare function GetVehicleFlightNozzlePosition(vehicle: number): number;
 
 /**
  * GET_VEHICLE_HANDBRAKE
+ * @param vehicle :
  */
 declare function GetVehicleHandbrake(vehicle: number): boolean;
 
 /**
  * GET_VEHICLE_HEADLIGHTS_COLOUR
+ * @param vehicle :
  */
 declare function GetVehicleHeadlightsColour(vehicle: number): number;
 
@@ -1833,12 +1866,14 @@ declare function GetVehicleHornType(vehicle: number): number;
 
 /**
  * GET_VEHICLE_INTERIOR_COLOUR
+ * @param vehicle :
  * @param color :
  */
 declare function GetVehicleInteriorColour(vehicle: number, color?: number): number;
 
 /**
  * GET_VEHICLE_LIGHTS_STATE
+ * @param vehicle :
  * @param lightsOn :
  * @param highbeamsOn :
  */
@@ -1846,6 +1881,7 @@ declare function GetVehicleLightsState(vehicle: number): [boolean, any /* actual
 
 /**
  * GET_VEHICLE_LIVERY
+ * @param vehicle :
  */
 declare function GetVehicleLivery(vehicle: number): number;
 
@@ -1885,11 +1921,13 @@ declare function GetVehicleNeonEnabled(vehicle: number, neonIndex: number): bool
 
 /**
  * GET_VEHICLE_NUMBER_PLATE_TEXT
+ * @param vehicle :
  */
 declare function GetVehicleNumberPlateText(vehicle: number): string;
 
 /**
  * GET_VEHICLE_NUMBER_PLATE_TEXT_INDEX
+ * @param vehicle :
  */
 declare function GetVehicleNumberPlateTextIndex(vehicle: number): number;
 
@@ -1903,27 +1941,32 @@ declare function GetVehiclePedIsIn(ped: number, lastVehicle: boolean): number;
 
 /**
  * GET_VEHICLE_PETROL_TANK_HEALTH
+ * @param vehicle :
  */
 declare function GetVehiclePetrolTankHealth(vehicle: number): number;
 
 /**
  * GET_VEHICLE_RADIO_STATION_INDEX
+ * @param vehicle :
  */
 declare function GetVehicleRadioStationIndex(vehicle: number): number;
 
 /**
  * GET_VEHICLE_ROOF_LIVERY
+ * @param vehicle :
  */
 declare function GetVehicleRoofLivery(vehicle: number): number;
 
 /**
  * GET_VEHICLE_STEERING_ANGLE
+ * @param vehicle :
  */
 declare function GetVehicleSteeringAngle(vehicle: number): number;
 
 /**
  * GET_VEHICLE_TOTAL_REPAIRS
- * @return Returns the total amount of repairs. Each repair will increase the count to make it possible to detect client repairs. 
+ * @param vehicle :
+ * @return Returns the total amount of repairs. Each repair will increase the count to make it possible to detect client repairs.
 The value has a range from 0 to 15. Next value after 15 is 0.
  */
 declare function GetVehicleTotalRepairs(vehicle: number): number;
@@ -1947,6 +1990,7 @@ declare function GetVehicleType(vehicle: number): string;
 
 /**
  * GET_VEHICLE_TYRE_SMOKE_COLOR
+ * @param vehicle :
  * @param r :
  * @param g :
  * @param b :
@@ -1955,11 +1999,13 @@ declare function GetVehicleTyreSmokeColor(vehicle: number): [number, number, num
 
 /**
  * GET_VEHICLE_WHEEL_TYPE
+ * @param vehicle :
  */
 declare function GetVehicleWheelType(vehicle: number): number;
 
 /**
  * GET_VEHICLE_WINDOW_TINT
+ * @param vehicle :
  */
 declare function GetVehicleWindowTint(vehicle: number): number;
 
@@ -1975,6 +2021,7 @@ declare function GiveWeaponToPed(ped: number, weaponHash: string | number, ammoC
 
 /**
  * HAS_ENTITY_BEEN_MARKED_AS_NO_LONGER_NEEDED
+ * @param vehicle :
  */
 declare function HasEntityBeenMarkedAsNoLongerNeeded(vehicle: number): boolean;
 
@@ -1987,11 +2034,13 @@ declare function HasVehicleBeenDamagedByBullets(vehicle: number): boolean;
 
 /**
  * HAS_VEHICLE_BEEN_OWNED_BY_PLAYER
+ * @param vehicle :
  */
 declare function HasVehicleBeenOwnedByPlayer(vehicle: number): boolean;
 
 /**
  * IS_ACE_ALLOWED
+ * @param object :
  */
 declare function IsAceAllowed(object: string): boolean;
 
@@ -2074,6 +2123,7 @@ declare function IsEntityPositionFrozen(entity: number): boolean;
 
 /**
  * This native checks if the given entity is visible.
+ * @param entity :
  * @return Returns `true` if the entity is visible, `false` otherwise.
  */
 declare function IsEntityVisible(entity: number): boolean;
@@ -2101,6 +2151,7 @@ declare function IsHeliTailBoomBroken(heli: number): boolean;
 
 /**
  * This native checks if the given ped is a player.
+ * @param ped :
  * @return Returns `true` if the ped is a player, `false` otherwise.
  */
 declare function IsPedAPlayer(ped: number): boolean;
@@ -2157,6 +2208,8 @@ declare function IsPedUsingActionMode(ped: number): boolean;
 
 /**
  * IS_PLAYER_ACE_ALLOWED
+ * @param playerSrc :
+ * @param object :
  */
 declare function IsPlayerAceAllowed(playerSrc: string, object: string): boolean;
 
@@ -2210,6 +2263,8 @@ declare function IsPointInsideColshape(colShapeId: number, x: number, y: number,
 
 /**
  * IS_PRINCIPAL_ACE_ALLOWED
+ * @param principal :
+ * @param object :
  */
 declare function IsPrincipalAceAllowed(principal: string, object: string): boolean;
 
@@ -2222,21 +2277,28 @@ declare function IsTrainCaboose(train: number): boolean;
 
 /**
  * IS_VEHICLE_ENGINE_STARTING
+ * @param vehicle :
  */
 declare function IsVehicleEngineStarting(vehicle: number): boolean;
 
 /**
  * IS_VEHICLE_EXTRA_TURNED_ON
+ * @param vehicle :
+ * @param extraId :
  */
 declare function IsVehicleExtraTurnedOn(vehicle: number, extraId: number): boolean;
 
 /**
  * IS_VEHICLE_SIREN_ON
+ * @param vehicle :
  */
 declare function IsVehicleSirenOn(vehicle: number): boolean;
 
 /**
  * IS_VEHICLE_TYRE_BURST
+ * @param vehicle :
+ * @param wheelID :
+ * @param completely :
  */
 declare function IsVehicleTyreBurst(vehicle: number, wheelID: number, completely: boolean): boolean;
 
@@ -2295,6 +2357,7 @@ declare function MumbleSetPlayerMuted(playerSrc: number, toggle: boolean): void;
 
 /**
  * NETWORK_GET_ENTITY_FROM_NETWORK_ID
+ * @param netId :
  */
 declare function NetworkGetEntityFromNetworkId(netId: number): number;
 
@@ -2314,6 +2377,7 @@ declare function NetworkGetFirstEntityOwner(entity: number): number;
 
 /**
  * NETWORK_GET_NETWORK_ID_FROM_ENTITY
+ * @param entity :
  */
 declare function NetworkGetNetworkIdFromEntity(entity: number): number;
 
@@ -2325,11 +2389,14 @@ declare function NetworkGetVoiceProximityOverrideForPlayer(playerSrc: string): n
 
 /**
  * PERFORM_HTTP_REQUEST_INTERNAL
+ * @param requestData :
+ * @param requestDataLength :
  */
 declare function PerformHttpRequestInternal(requestData: string, requestDataLength: number): number;
 
 /**
  * PERFORM_HTTP_REQUEST_INTERNAL_EX
+ * @param requestData :
  */
 declare function PerformHttpRequestInternalEx(requestData: any): number;
 
@@ -2542,6 +2609,8 @@ declare function SetColshapeEntityType(colShapeId: number, entityType: number, v
 
 /**
  * SET_CONVAR
+ * @param varName :
+ * @param value :
  */
 declare function SetConvar(varName: string, value: string): void;
 
@@ -2554,6 +2623,8 @@ declare function SetConvarReplicated(varName: string, value: string): void;
 
 /**
  * SET_CONVAR_SERVER_INFO
+ * @param varName :
+ * @param value :
  */
 declare function SetConvarServerInfo(varName: string, value: string): void;
 
@@ -2658,6 +2729,7 @@ declare function SetEntityVelocity(entity: number, x: number, y: number, z: numb
 
 /**
  * SET_GAME_TYPE
+ * @param gametypeName :
  */
 declare function SetGameType(gametypeName: string): void;
 
@@ -2700,6 +2772,7 @@ declare function SetHttpHandler(handler: Function): void;
 
 /**
  * SET_MAP_NAME
+ * @param mapName :
  */
 declare function SetMapName(mapName: string): void;
 
@@ -3637,6 +3710,10 @@ declare function SetRoutingBucketPopulationEnabled(bucketId: number, mode: boole
 
 /**
  * Internal function for setting a state bag value.
+ * @param bagName :
+ * @param keyName :
+ * @param valueData :
+ * @param valueLength :
  * @param replicated :
  */
 declare function SetStateBagValue(bagName: string, keyName: string, valueData: string, valueLength: number, replicated: boolean): void;
@@ -3739,6 +3816,7 @@ declare function StartFindKvp(prefix: string): number;
 
 /**
  * START_RESOURCE
+ * @param resourceName :
  */
 declare function StartResource(resourceName: string): boolean;
 
@@ -3752,6 +3830,7 @@ declare function StateBagHasKey(bagName: string, key: string): boolean;
 
 /**
  * STOP_RESOURCE
+ * @param resourceName :
  */
 declare function StopResource(resourceName: string): boolean;
 
@@ -3999,26 +4078,42 @@ declare function TaskWarpPedIntoVehicle(ped: number, vehicle: number, seatIndex:
 
 /**
  * TEMP_BAN_PLAYER
+ * @param playerSrc :
+ * @param reason :
  */
 declare function TempBanPlayer(playerSrc: string, reason: string): void;
 
 /**
  * The backing function for TriggerClientEvent.
+ * @param eventName :
+ * @param eventTarget :
+ * @param eventPayload :
+ * @param payloadLength :
  */
 declare function TriggerClientEventInternal(eventName: string, eventTarget: string, eventPayload: string, payloadLength: number): void;
 
 /**
  * The backing function for TriggerEvent.
+ * @param eventName :
+ * @param eventPayload :
+ * @param payloadLength :
  */
 declare function TriggerEventInternal(eventName: string, eventPayload: string, payloadLength: number): void;
 
 /**
  * The backing function for TriggerLatentClientEvent.
+ * @param eventName :
+ * @param eventTarget :
+ * @param eventPayload :
+ * @param payloadLength :
+ * @param bps :
  */
 declare function TriggerLatentClientEventInternal(eventName: string, eventTarget: string, eventPayload: string, payloadLength: number, bps: number): void;
 
 /**
  * VERIFY_PASSWORD_HASH
+ * @param password :
+ * @param hash :
  */
 declare function VerifyPasswordHash(password: string, hash: string): boolean;
 
