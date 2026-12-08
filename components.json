@@ -9,10 +9,12 @@
   "conhost:server",
   "citizen:server:main",
   "citizen:server:instance",
-  "citizen:server:impl",
   "citizen:server:monitor",
+  "citizen:server:impl",
   "citizen:server:state:fivesv",
   "citizen:server:state:rdr3sv",
+  "citizen:server:fxdk",
+  "citizen:devtools",
   "citizen:resources:core",
   "citizen:resources:metadata:lua",
   "vfs:core",
@@ -24,5 +26,6 @@
   "citizen:scripting:node",
   "voip-server:mumble",
   "http-client",
-  "pool-sizes-state"
+  "pool-sizes-state",
+  "citizen:server:gui"
 ]

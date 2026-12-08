@@ -674,26 +674,11 @@ function Global.GetCurrentResourceName()
 	return _in(0xe5e9ebbb, _s)
 end
 
---- ### Supported types
--- *   \[1] : Peds (including animals) and players.
--- *   \[2] : Vehicles.
--- *   \[3] : Objects (props), doors, and projectiles.
--- ### Coordinates need to be send unpacked (x,y,z)
--- ```lua
--- -- Define the allowed model hashes
--- local allowedModelHashes = { GetHashKey("p_crate03x"), GetHashKey("p_crate22x") }
--- -- Get the player's current coordinates
--- local playerCoords = GetEntityCoords(PlayerPedId())
--- -- Retrieve all entities of type Object (type 3) within a radius of 10.0 units
--- -- that match the allowed model hashes
--- -- and sort output entities by distance
--- local entities = GetEntitiesInRadius(playerCoords.x, playerCoords.y, playerCoords.z, 10.0, 3, true, allowedModelHashes)
--- -- Iterate through the list of entities and print their ids
--- for i = 1, #entities do
--- local entity = entities[i]
--- print(entity)
--- end
--- ```
+--- **Supported types:**
+-- *   `1`: Peds (including animals) and players.
+-- *   `2`: Vehicles.
+-- *   `3`: Objects (props), doors, and projectiles.
+-- Coordinates need to be send unpacked (x,y,z)
 -- @param x The X coordinate.
 -- @param y The Y coordinate.
 -- @param z The Z coordinate.
@@ -772,17 +757,17 @@ end
 -- @return Returns the population type ID, defined by the below enumeration:```cpp
 -- 		enum ePopulationType
 -- 		{
--- 			POPTYPE_UNKNOWN = 0,
--- 			POPTYPE_RANDOM_PERMANENT,
--- 			POPTYPE_RANDOM_PARKED,
--- 			POPTYPE_RANDOM_PATROL,
--- 			POPTYPE_RANDOM_SCENARIO,
--- 			POPTYPE_RANDOM_AMBIENT,
--- 			POPTYPE_PERMANENT,
--- 			POPTYPE_MISSION,
--- 			POPTYPE_REPLAY,
--- 			POPTYPE_CACHE,
--- 			POPTYPE_TOOL
+-- 		    POPTYPE_UNKNOWN = 0,
+-- 		    POPTYPE_RANDOM_PERMANENT,
+-- 		    POPTYPE_RANDOM_PARKED,
+-- 		    POPTYPE_RANDOM_PATROL,
+-- 		    POPTYPE_RANDOM_SCENARIO,
+-- 		    POPTYPE_RANDOM_AMBIENT,
+-- 		    POPTYPE_PERMANENT,
+-- 		    POPTYPE_MISSION,
+-- 		    POPTYPE_REPLAY,
+-- 		    POPTYPE_CACHE,
+-- 		    POPTYPE_TOOL
 -- 		};
 -- 		```
 function Global.GetEntityPopulationType(entity)
@@ -1095,7 +1080,7 @@ function Global.GetMount(ped)
 end
 
 --- Gets the specific entity type (as an integer), which can be one of the following defined down below:
--- #### FiveM:
+-- **FiveM**
 -- ```cpp
 -- enum eNetObjEntityType
 -- {
@@ -1115,7 +1100,7 @@ end
 -- Train = 13
 -- };
 -- ```
--- #### RedM:
+-- **RedM**
 -- ```cpp
 -- enum eNetObjEntityType
 -- {
@@ -1564,7 +1549,7 @@ end
 -- See also: [Resource manifest](https://docs.fivem.net/docs/scripting-reference/resource-manifest/)
 -- @param resourceName The resource name.
 -- @param metadataKey The key in the resource manifest.
--- @param index The value index, in a range from \[0..GET_NUM_RESOURCE_METDATA-1].
+-- @param index The value index, in a range from `[0..GET_NUM_RESOURCE_METDATA-1]`.
 function Global.GetResourceMetadata(resourceName, metadataKey, index)
 	return _in(0x964bab1d, _ts(resourceName), _ts(metadataKey), index, _s)
 end
@@ -2465,42 +2450,42 @@ end
 -- By default every entity type is enabled, so a fresh collision shape detects all entities. Setting a type to `false` excludes only that type from detection; every other type stays as it was. To detect a single type (e.g. automobiles only) disable every other type.
 -- The entity type is the sync (network) entity type index (tables below), not the `GET_ENTITY_TYPE` classification.
 -- ### GTA5 sync entity types
--- | Index | Type |
--- | --- | --- |
--- | 0 | automobile |
--- | 1 | bike |
--- | 2 | boat |
--- | 3 | door |
--- | 4 | heli |
--- | 5 | object |
--- | 6 | ped |
--- | 7 | pickup |
--- | 8 | pickup placement |
--- | 9 | plane |
--- | 10 | submarine |
--- | 11 | player |
--- | 12 | trailer |
--- | 13 | train |
+-- | Index | Type             |
+-- | ----- | ---------------- |
+-- | 0     | automobile       |
+-- | 1     | bike             |
+-- | 2     | boat             |
+-- | 3     | door             |
+-- | 4     | heli             |
+-- | 5     | object           |
+-- | 6     | ped              |
+-- | 7     | pickup           |
+-- | 8     | pickup placement |
+-- | 9     | plane            |
+-- | 10    | submarine        |
+-- | 11    | player           |
+-- | 12    | trailer          |
+-- | 13    | train            |
 -- ### RedM sync entity types
--- | Index | Type |
--- | --- | --- |
--- | 0 | animal |
--- | 1 | automobile |
--- | 2 | bike |
--- | 3 | boat |
--- | 4 | door |
--- | 5 | heli |
--- | 6 | object |
--- | 7 | ped |
--- | 8 | pickup |
--- | 9 | pickup placement |
--- | 10 | plane |
--- | 11 | submarine |
--- | 12 | player |
--- | 13 | trailer |
--- | 14 | train |
--- | 15 | draft vehicle |
--- | 21 | horse |
+-- | Index | Type             |
+-- | ----- | ---------------- |
+-- | 0     | animal           |
+-- | 1     | automobile       |
+-- | 2     | bike             |
+-- | 3     | boat             |
+-- | 4     | door             |
+-- | 5     | heli             |
+-- | 6     | object           |
+-- | 7     | ped              |
+-- | 8     | pickup           |
+-- | 9     | pickup placement |
+-- | 10    | plane            |
+-- | 11    | submarine        |
+-- | 12    | player           |
+-- | 13    | trailer          |
+-- | 14    | train            |
+-- | 15    | draft vehicle    |
+-- | 21    | horse            |
 -- @param colShapeId The collision shape ID.
 -- @param entityType The sync entity type index (see the tables above).
 -- @param value `true` to include this entity type in detection, `false` to exclude it.

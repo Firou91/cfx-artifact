@@ -6942,34 +6942,13 @@
         </member>
         <member name="F:CitizenFX.Core.Native.Hash.GET_ENTITIES_IN_RADIUS">
             <summary>
-            ### Supported types
+            **Supported types:**
             
-            *   \[1] : Peds (including animals) and players.
-            *   \[2] : Vehicles.
-            *   \[3] : Objects (props), doors, and projectiles.
+            *   `1`: Peds (including animals) and players.
+            *   `2`: Vehicles.
+            *   `3`: Objects (props), doors, and projectiles.
             
-            ### Coordinates need to be send unpacked (x,y,z)
-            
-            ```lua
-            
-            -- Define the allowed model hashes
-            local allowedModelHashes = { GetHashKey("p_crate03x"), GetHashKey("p_crate22x") }
-            
-            -- Get the player's current coordinates
-            local playerCoords = GetEntityCoords(PlayerPedId())
-            
-            -- Retrieve all entities of type Object (type 3) within a radius of 10.0 units
-            -- that match the allowed model hashes
-            -- and sort output entities by distance
-            local entities = GetEntitiesInRadius(playerCoords.x, playerCoords.y, playerCoords.z, 10.0, 3, true, allowedModelHashes)
-            
-            -- Iterate through the list of entities and print their ids
-            for i = 1, #entities do
-                local entity = entities[i]
-                print(entity)
-            end
-            
-            ```
+            Coordinates need to be send unpacked (x,y,z)
             </summary>
         </member>
         <member name="F:CitizenFX.Core.Native.Hash.GET_ENTITY_ATTACHED_TO">
@@ -7299,7 +7278,7 @@
             <summary>
             Gets the specific entity type (as an integer), which can be one of the following defined down below:
             
-            #### FiveM:
+            **FiveM**
             
             ```cpp
             enum eNetObjEntityType
@@ -7321,7 +7300,7 @@
             };
             ```
             
-            #### RedM:
+            **RedM**
             
             ```cpp
             enum eNetObjEntityType
@@ -7542,26 +7521,26 @@
             
             enum PeerStatistics
             {
-            	// PacketLoss will only update once every 10 seconds, use PacketLossEpoch if you want the time
-            	// since the last time the packet loss was updated.
+                // PacketLoss will only update once every 10 seconds, use PacketLossEpoch if you want the time
+                // since the last time the packet loss was updated.
             
-            	// the amount of packet loss the player has, needs to be scaled with PACKET_LOSS_SCALE
-            	PacketLoss = 0,
-            	// The variance in the packet loss
-            	PacketLossVariance = 1,
-            	// The time since the last packet update in ms, relative to the peers connection time
-            	PacketLossEpoch = 2,
-            	// The mean amount of time it takes for a packet to get to the client (ping)
-            	RoundTripTime = 3,
-            	// The variance in the round trip time
-            	RoundTripTimeVariance = 4,
-            	// Despite their name, these are only updated once every 5 seconds, you can get the last time this was updated with PacketThrottleEpoch
-            	// The last recorded round trip time of a packet
-            	LastRoundTripTime = 5,
-            	// The last round trip time variance
-            	LastRoundTripTimeVariance = 6,
-            	// The time since the last packet throttle update, relative to the peers connection time
-            	PacketThrottleEpoch = 7,
+                // the amount of packet loss the player has, needs to be scaled with PACKET_LOSS_SCALE
+                PacketLoss = 0,
+                // The variance in the packet loss
+                PacketLossVariance = 1,
+                // The time since the last packet update in ms, relative to the peers connection time
+                PacketLossEpoch = 2,
+                // The mean amount of time it takes for a packet to get to the client (ping)
+                RoundTripTime = 3,
+                // The variance in the round trip time
+                RoundTripTimeVariance = 4,
+                // Despite their name, these are only updated once every 5 seconds, you can get the last time this was updated with PacketThrottleEpoch
+                // The last recorded round trip time of a packet
+                LastRoundTripTime = 5,
+                // The last round trip time variance
+                LastRoundTripTimeVariance = 6,
+                // The time since the last packet throttle update, relative to the peers connection time
+                PacketThrottleEpoch = 7,
             };
             ```
             
@@ -8442,44 +8421,44 @@
             
             ### GTA5 sync entity types
             
-            | Index | Type |
-            | --- | --- |
-            | 0 | automobile |
-            | 1 | bike |
-            | 2 | boat |
-            | 3 | door |
-            | 4 | heli |
-            | 5 | object |
-            | 6 | ped |
-            | 7 | pickup |
-            | 8 | pickup placement |
-            | 9 | plane |
-            | 10 | submarine |
-            | 11 | player |
-            | 12 | trailer |
-            | 13 | train |
+            | Index | Type             |
+            | ----- | ---------------- |
+            | 0     | automobile       |
+            | 1     | bike             |
+            | 2     | boat             |
+            | 3     | door             |
+            | 4     | heli             |
+            | 5     | object           |
+            | 6     | ped              |
+            | 7     | pickup           |
+            | 8     | pickup placement |
+            | 9     | plane            |
+            | 10    | submarine        |
+            | 11    | player           |
+            | 12    | trailer          |
+            | 13    | train            |
             
             ### RedM sync entity types
             
-            | Index | Type |
-            | --- | --- |
-            | 0 | animal |
-            | 1 | automobile |
-            | 2 | bike |
-            | 3 | boat |
-            | 4 | door |
-            | 5 | heli |
-            | 6 | object |
-            | 7 | ped |
-            | 8 | pickup |
-            | 9 | pickup placement |
-            | 10 | plane |
-            | 11 | submarine |
-            | 12 | player |
-            | 13 | trailer |
-            | 14 | train |
-            | 15 | draft vehicle |
-            | 21 | horse |
+            | Index | Type             |
+            | ----- | ---------------- |
+            | 0     | animal           |
+            | 1     | automobile       |
+            | 2     | bike             |
+            | 3     | boat             |
+            | 4     | door             |
+            | 5     | heli             |
+            | 6     | object           |
+            | 7     | ped              |
+            | 8     | pickup           |
+            | 9     | pickup placement |
+            | 10    | plane            |
+            | 11    | submarine        |
+            | 12    | player           |
+            | 13    | trailer          |
+            | 14    | train            |
+            | 15    | draft vehicle    |
+            | 21    | horse            |
             </summary>
         </member>
         <member name="F:CitizenFX.Core.Native.Hash.SET_CONVAR">
@@ -10978,26 +10957,11 @@
         </member>
         <member name="M:CitizenFX.Core.Native.API.GetEntitiesInRadius(System.Single,System.Single,System.Single,System.Single,System.Int32,System.Boolean,System.Object)">
             <summary>
-            ### Supported types
-            *   \[1] : Peds (including animals) and players.
-            *   \[2] : Vehicles.
-            *   \[3] : Objects (props), doors, and projectiles.
-            ### Coordinates need to be send unpacked (x,y,z)
-            ```lua
-            -- Define the allowed model hashes
-            local allowedModelHashes = { GetHashKey("p_crate03x"), GetHashKey("p_crate22x") }
-            -- Get the player's current coordinates
-            local playerCoords = GetEntityCoords(PlayerPedId())
-            -- Retrieve all entities of type Object (type 3) within a radius of 10.0 units
-            -- that match the allowed model hashes
-            -- and sort output entities by distance
-            local entities = GetEntitiesInRadius(playerCoords.x, playerCoords.y, playerCoords.z, 10.0, 3, true, allowedModelHashes)
-            -- Iterate through the list of entities and print their ids
-            for i = 1, #entities do
-            local entity = entities[i]
-            print(entity)
-            end
-            ```
+            **Supported types:**
+            *   `1`: Peds (including animals) and players.
+            *   `2`: Vehicles.
+            *   `3`: Objects (props), doors, and projectiles.
+            Coordinates need to be send unpacked (x,y,z)
             </summary>
             <param name="x">
             The X coordinate.
@@ -11542,7 +11506,7 @@
         <member name="M:CitizenFX.Core.Native.API.GetNetTypeFromEntity(System.Int32)">
             <summary>
             Gets the specific entity type (as an integer), which can be one of the following defined down below:
-            #### FiveM:
+            **FiveM**
             ```cpp
             enum eNetObjEntityType
             {
@@ -11562,7 +11526,7 @@
             Train = 13
             };
             ```
-            #### RedM:
+            **RedM**
             ```cpp
             enum eNetObjEntityType
             {
@@ -12175,7 +12139,7 @@
             The key in the resource manifest.
             </param>
             <param name="index">
-            The value index, in a range from \[0..GET_NUM_RESOURCE_METDATA-1].
+            The value index, in a range from `[0..GET_NUM_RESOURCE_METDATA-1]`.
             </param>
         </member>
         <member name="M:CitizenFX.Core.Native.API.GetResourcePath(System.String)">
@@ -13425,42 +13389,42 @@
             By default every entity type is enabled, so a fresh collision shape detects all entities. Setting a type to `false` excludes only that type from detection; every other type stays as it was. To detect a single type (e.g. automobiles only) disable every other type.
             The entity type is the sync (network) entity type index (tables below), not the `GET_ENTITY_TYPE` classification.
             ### GTA5 sync entity types
-            | Index | Type |
-            | --- | --- |
-            | 0 | automobile |
-            | 1 | bike |
-            | 2 | boat |
-            | 3 | door |
-            | 4 | heli |
-            | 5 | object |
-            | 6 | ped |
-            | 7 | pickup |
-            | 8 | pickup placement |
-            | 9 | plane |
-            | 10 | submarine |
-            | 11 | player |
-            | 12 | trailer |
-            | 13 | train |
+            | Index | Type             |
+            | ----- | ---------------- |
+            | 0     | automobile       |
+            | 1     | bike             |
+            | 2     | boat             |
+            | 3     | door             |
+            | 4     | heli             |
+            | 5     | object           |
+            | 6     | ped              |
+            | 7     | pickup           |
+            | 8     | pickup placement |
+            | 9     | plane            |
+            | 10    | submarine        |
+            | 11    | player           |
+            | 12    | trailer          |
+            | 13    | train            |
             ### RedM sync entity types
-            | Index | Type |
-            | --- | --- |
-            | 0 | animal |
-            | 1 | automobile |
-            | 2 | bike |
-            | 3 | boat |
-            | 4 | door |
-            | 5 | heli |
-            | 6 | object |
-            | 7 | ped |
-            | 8 | pickup |
-            | 9 | pickup placement |
-            | 10 | plane |
-            | 11 | submarine |
-            | 12 | player |
-            | 13 | trailer |
-            | 14 | train |
-            | 15 | draft vehicle |
-            | 21 | horse |
+            | Index | Type             |
+            | ----- | ---------------- |
+            | 0     | animal           |
+            | 1     | automobile       |
+            | 2     | bike             |
+            | 3     | boat             |
+            | 4     | door             |
+            | 5     | heli             |
+            | 6     | object           |
+            | 7     | ped              |
+            | 8     | pickup           |
+            | 9     | pickup placement |
+            | 10    | plane            |
+            | 11    | submarine        |
+            | 12    | player           |
+            | 13    | trailer          |
+            | 14    | train            |
+            | 15    | draft vehicle    |
+            | 21    | horse            |
             </summary>
             <param name="colShapeId">
             The collision shape ID.
